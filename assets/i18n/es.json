@@ -98,7 +98,8 @@
 					"insurance_payment": "Seguro del vehiculo"
 				},
 				"validations": {
-					"date_required": "La fecha del mantenimiento es obligatoria"
+					"date_required": "La fecha del mantenimiento es obligatoria",
+					"location_required": "El nombre de la ubicación es obligatorio"
 				}
 			},
 			"delete_mant": {
