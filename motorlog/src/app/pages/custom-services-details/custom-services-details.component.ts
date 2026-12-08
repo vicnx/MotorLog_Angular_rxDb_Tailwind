@@ -1,14 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
+import { ColorSelectorComponent } from '@shared/components/color-selector/color-selector.component';
+import { IconSelectorComponent } from '@shared/components/icon-selector/icon-selector.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { CustomService } from '@shared/models/custom-service.model';
 import { NgxSpinnerModule } from 'ngx-spinner';
-import { ColorPickerModule } from 'primeng/colorpicker';
 import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { map } from 'rxjs';
 
 @Component({
 	selector: 'app-add-vehicle',
@@ -17,17 +19,20 @@ import { DynamicDialogRef } from 'primeng/dynamicdialog';
 		CommonModule,
 		TranslateModule,
 		NgxSpinnerModule,
-		FormsModule,
 		ReactiveFormsModule,
-		ColorPickerModule,
+		ColorSelectorComponent,
+		IconSelectorComponent,
 		PageHeaderComponent
 	],
 	templateUrl: './custom-services-details.component.html'
 })
 export class CustomServiceDetailsComponent extends BaseComponent implements OnInit {
-	optionsIcons: string[] = [];
-	formBuilder = inject(FormBuilder);
-	customServiceForm: FormGroup;
+	readonly optionsIcons$ = this.vehicleSvc.getIcons().pipe(map(({ icons }) => icons));
+	readonly customServiceForm = inject(FormBuilder).nonNullable.group({
+		label: ['', Validators.required],
+		color: ['#48d0b0'],
+		icon: ['', Validators.required]
+	});
 	
 	// Consulta
 	isConsulta: boolean = false;
@@ -48,42 +53,7 @@ export class CustomServiceDetailsComponent extends BaseComponent implements OnIn
 		this.routerSvc.navigate([CONSTANTS.routes.customServiceList]);
 	}
 
-	/**
-	 * Selecciona un icono del grid táctil para el servicio personalizado.
-	 */
-	public selectIcon(iconName: string): void {
-		if (this.isConsulta) {
-			return;
-		}
-		this.customServiceForm.get('icon')?.setValue(iconName);
-		this.customServiceForm.get('icon')?.markAsDirty();
-		this.customServiceForm.get('icon')?.markAsTouched();
-	}
-
-	/**
-	 * Abre el selector de color al pulsar sobre la fila.
-	 */
-	public override openColorPicker(colorPicker: any, event: Event): void {
-		if (this.isConsulta) {
-			return;
-		}
-		event.stopPropagation();
-		if (colorPicker && typeof colorPicker.show === 'function') {
-			colorPicker.show();
-		}
-	}
-
 	private initForm(): void {
-		this.vehicleSvc.getIcons().subscribe((data) => {
-			this.optionsIcons = data;
-		});
-
-		this.customServiceForm = this.formBuilder.group({
-			label: ['', [Validators.required]],
-			color: ['#48d0b0'],
-			icon: ['', [Validators.required]]
-		});
-
 		if (this.isConsulta) {
 			this.routeSvc.params.subscribe((params) => {
 				const id = params['id'];
@@ -109,9 +79,9 @@ export class CustomServiceDetailsComponent extends BaseComponent implements OnIn
 		}
 
 		this.spinnerSvc.show();
-		const val = this.customServiceForm.value;
+		const service = this.customServiceForm.getRawValue();
 
-		this.userSvc.addCustomServiceToUser(val).subscribe({
+		this.userSvc.addCustomServiceToUser({ ...service, value: service.label.toLowerCase() }).subscribe({
 			next: (data) => {
 				this.spinnerSvc.hide();
 				if (this.ref) {

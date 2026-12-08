@@ -35,8 +35,8 @@ export class VehiclesService {
 	// 1. CARGA DE METADATOS Y CATÁLOGOS
 	// ==========================================
 
-	public getIcons(): Observable<any> {
-		return this.http.get(this.urlIcons);
+	public getIcons(): Observable<{ icons: string[] }> {
+		return this.http.get<{ icons: string[] }>(this.urlIcons);
 	}
 
 	public getVehicleBrands(): Observable<BrandModel[]> {

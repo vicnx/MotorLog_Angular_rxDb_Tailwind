@@ -1,0 +1,18 @@
+<span class="input-label">{{ label }}</span>
+<button
+	type="button"
+	class="input-field flex min-h-11 touch-manipulation items-center gap-3 text-left"
+	[disabled]="readonly || control.disabled"
+	[attr.aria-expanded]="isOpen && !readonly && control.enabled"
+	(click)="isOpen = !isOpen"
+>
+	<span class="sr-only">{{ label }}</span>
+	<span class="h-6 w-6 shrink-0 rounded-lg border border-gray-200 dark:border-gray-700" [style.backgroundColor]="control.value"></span>
+	<span class="font-mono text-xs font-semibold uppercase">{{ control.value }}</span>
+	<i class="fas fa-chevron-down ml-auto text-xs text-gray-500 dark:text-gray-400" aria-hidden="true"></i>
+</button>
+
+<!-- El panel en línea participa en el scroll del modal y no queda recortado al abrirse. -->
+<div *ngIf="isOpen && !readonly && control.enabled" class="mt-2 flex justify-center">
+	<p-colorPicker [inline]="true" [formControl]="control" class="touch-none"></p-colorPicker>
+</div>

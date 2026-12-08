@@ -5,20 +5,22 @@
 	}"
 >
 	<div [ngClass]="{ 'card-container': !ref }">
-		<form [formGroup]="customLocationForm" (ngSubmit)="onSubmit()" class="space-y-5">
+		<form [formGroup]="customLocationForm" #locationForm="ngForm" (ngSubmit)="onSubmit()" class="space-y-5">
 			
 			<!-- 1. Nombre de la Ubicación -->
 			<div>
-				<label class="input-label">
+				<label for="custom-location-name" class="input-label">
 					{{ 'pages.mant-details.add-mant.location_prompt' | translate }} *
 				</label>
 				<input
+					id="custom-location-name"
 					type="text"
 					class="input-field"
 					[placeholder]="'pages.mant-details.add-mant.location_prompt' | translate"
 					formControlName="label"
 				/>
-				<div *ngIf="customLocationForm?.get('label')?.invalid && customLocationForm?.get('label')?.touched" class="input-error">
+				<!-- Mostrar el error al guardar evita que el diálogo se mueva al pulsar la X. -->
+				<div *ngIf="locationForm.submitted && customLocationForm.get('label')?.invalid" class="input-error">
 					{{ 'pages.mant-details.add-mant.validations.location_required' | translate }}
 				</div>
 			</div>

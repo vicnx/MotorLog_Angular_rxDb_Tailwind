@@ -98,7 +98,8 @@
 					"insurance_payment": "Vehicle insurance"
 				},
 				"validations": {
-					"date_required": "The maintenance date is required"
+					"date_required": "The maintenance date is required",
+					"location_required": "The location name is required"
 				}
 			},
 			"delete_mant": {

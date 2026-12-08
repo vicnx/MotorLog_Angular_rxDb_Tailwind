@@ -1,0 +1,16 @@
+<fieldset [disabled]="readonly || control.disabled" class="min-w-0">
+	<legend class="input-label">{{ label }}</legend>
+	<div class="grid max-h-44 grid-cols-4 gap-2.5 overflow-y-auto rounded-2xl border border-gray-200/80 bg-gray-50/60 p-3.5 dark:border-gray-700/80 dark:bg-gray-900/40 sm:grid-cols-6">
+		<button
+			*ngFor="let icon of options"
+			type="button"
+			class="flex h-11 touch-manipulation select-none items-center justify-center rounded-xl border text-xl transition-all duration-150"
+			[ngClass]="control.value === icon ? 'border-primary-600 bg-primary-500 text-white shadow-sm' : 'border-gray-200/80 bg-white hover:border-primary-400 dark:border-gray-700/80 dark:bg-gray-800'"
+			[attr.aria-pressed]="control.value === icon"
+			[title]="icon"
+			(click)="selectIcon(icon)"
+		>
+			<i [class]="icon" [style.color]="control.value === icon ? null : color" aria-hidden="true"></i>
+		</button>
+	</div>
+</fieldset>

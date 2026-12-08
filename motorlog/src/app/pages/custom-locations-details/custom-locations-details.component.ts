@@ -34,8 +34,6 @@ export class CustomLocationsDetailsComponent extends BaseComponent implements On
 	public onSubmit(): void {
 		if (this.customLocationForm.valid) {
 			this.newCustomLocation();
-		} else {
-			this.markFieldsAsTouched(this.customLocationForm);
 		}
 	}
 

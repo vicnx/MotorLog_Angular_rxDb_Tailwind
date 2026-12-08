@@ -265,7 +265,9 @@ export class MaintenanceDetailsComponent extends BaseComponent implements OnInit
 		});
 
 		this.ref.onClose.subscribe((result) => {
-			this.loadData();
+			if (result) {
+				this.loadData();
+			}
 		});
 	}
 
