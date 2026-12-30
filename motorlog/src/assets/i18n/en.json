@@ -135,8 +135,12 @@
 				"confirm_header": "Confirm Deletion"
 			},
 			"fixMant": {
-				"confirm_msg": "The maintenance data and repair possible errors will be checked.",
-				"confirm_header": "Repair maintenance data"
+				"confirm_msg": "The maintenance IDs of the active vehicle will be checked.",
+				"confirm_header": "Repair maintenance data",
+				"repaired": "Repaired IDs · {{count}}",
+				"unchanged": "No duplicate IDs found.",
+				"no_vehicle": "Select a vehicle before repairing its records.",
+				"failed": "Could not repair the maintenance records."
 			},
 			"privacy": "Privacy Policy",
 			"terms": "Terms of Service"

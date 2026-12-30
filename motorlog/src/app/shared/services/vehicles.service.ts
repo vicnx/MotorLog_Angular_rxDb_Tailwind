@@ -168,26 +168,29 @@ export class VehiclesService {
 		}));
 	}
 
-	/** Repara IDs duplicados generados en versiones anteriores. */
-	public fixDuplicateMaintenanceIds(
-		vehicle: VehicleModel & { update?: (query: unknown) => Promise<unknown> }
-	): Observable<unknown> {
-		const existingIds = new Set<string | number>();
-		let hasDuplicates = false;
+	/** Conserva la primera aparición y repara las demás en el documento de RxDB. */
+	public async fixDuplicateMaintenanceIds(vehicleId: string): Promise<number> {
+		const doc = await this.dbSvc.db.vehicles.findOne(vehicleId).exec();
+		if (!doc) throw new Error('vehicle');
 
-		const updatedMaintenances = (vehicle.mantenimientos || []).map((maintenance: Maintenance) => {
-			if (existingIds.has(maintenance.id)) {
-				hasDuplicates = true;
-				return { ...maintenance, id: uuidv4() };
+		let repaired = 0;
+		const updated = await doc.incrementalModify(vehicle => {
+			const seen = new Set<string>();
+			repaired = 0;
+			for (const maintenance of vehicle.mantenimientos ?? []) {
+				const id = String(maintenance.id);
+				if (seen.has(id)) {
+					maintenance.id = this.getNextMaintenanceId();
+					repaired++;
+				}
+				seen.add(String(maintenance.id));
 			}
-			existingIds.add(maintenance.id);
-			return maintenance;
+			return vehicle;
 		});
-
-		if (hasDuplicates && typeof vehicle.update === 'function') {
-			return from(vehicle.update({ $set: { mantenimientos: updatedMaintenances } }));
-		}
-		return of(vehicle);
+		const vehicle = updated.toMutableJSON();
+		this.vehicles.update(list => list.map(item => item.id === vehicleId ? vehicle : item));
+		if (this.vehicleSelectedId() === vehicleId) this.setSelectedVehicle(vehicle);
+		return repaired;
 	}
 
 	// ==========================================

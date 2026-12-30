@@ -47,21 +47,31 @@ export class DataManagementComponent {
 			acceptLabel: this.translateSvc.instant('confirm.default_yes'),
 			rejectLabel: this.translateSvc.instant('confirm.default_no'),
 			key: 'confirmDialog',
-			accept: () => {
-				const current = this.vehicleSvc.vehicleSelected();
-				if (current) {
-					this.vehicleSvc.fixDuplicateMaintenanceIds(current).subscribe({
-						next: () => {
-							this.messageSvc.add({
-								severity: 'success',
-								summary: this.translateSvc.instant('msgs.success_header'),
-								detail: this.translateSvc.instant('pages.settings.fixMant.success_msg'),
-								key: 'toast'
-							});
-						}
-					});
-				}
-			}
+			accept: () => this.repairSelectedVehicle()
+		});
+	}
+
+	private async repairSelectedVehicle(): Promise<void> {
+		const id = this.vehicleSvc.vehicleSelectedId();
+		if (!id) {
+			this.showRepairResult('no_vehicle');
+			return;
+		}
+		try {
+			const count = await this.vehicleSvc.fixDuplicateMaintenanceIds(id);
+			this.showRepairResult(count ? 'repaired' : 'unchanged', count);
+		} catch {
+			this.showRepairResult('failed');
+		}
+	}
+
+	private showRepairResult(result: 'repaired' | 'unchanged' | 'failed' | 'no_vehicle', count = 0): void {
+		const failed = result === 'failed';
+		this.messageSvc.add({
+			severity: failed ? 'error' : 'info',
+			summary: this.translateSvc.instant(failed ? 'msgs.error_header' : 'pages.settings.fix_mant'),
+			detail: this.translateSvc.instant('pages.settings.fixMant.' + result, { count }),
+			key: 'toast'
 		});
 	}
 
