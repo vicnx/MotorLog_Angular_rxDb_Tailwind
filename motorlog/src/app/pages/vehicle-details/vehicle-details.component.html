@@ -107,138 +107,128 @@
 				</div>
 			</div>
 
-			<!-- 4. Año y Color (Grid equilibrado) -->
-			<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-				<div>
-					<label class="input-label">
-						{{ 'pages.add-vehicle.year' | translate }}
-					</label>
-					<p-inputNumber
-						[locale]="locale()"
-						id="year"
-						formControlName="year"
-						[min]="0"
-						[max]="9999"
-						[useGrouping]="false"
-						[disabled]="isConsulta"
-						[readonly]="isConsulta"
-						inputStyleClass="input-field"
-						styleClass="w-full"
-					></p-inputNumber>
-				</div>
-				<div>
-					<label class="input-label">
-						{{ 'pages.add-vehicle.color' | translate }}
-					</label>
-					
-					<!-- Recuadro del color con altura exacta de 42px y alternancia limpia de is-readonly -->
-					<div 
-						class="input-field flex items-center justify-between h-[42px] !py-0 cursor-pointer select-none"
-						[ngClass]="{ 'is-readonly': isConsulta }"
-						(click)="!isConsulta && openColorPicker(colorPicker, $event)"
-					>
-						<div class="flex items-center gap-3">
-							<p-colorPicker #colorPicker formControlName="color" [disabled]="isConsulta"></p-colorPicker>
-							<span class="text-xs font-mono font-semibold text-gray-800 dark:text-gray-200 uppercase select-none">
-								{{ vehicleForm.get('color')?.value }}
-							</span>
+			<details #extraFields [open]="isConsulta || isEditing" class="rounded-xl border border-gray-200 dark:border-gray-700">
+				<summary class="cursor-pointer px-4 py-3 text-sm font-semibold">
+					{{ 'pages.add-vehicle.extra_details' | translate }}
+				</summary>
+				<div class="space-y-5 px-4 pb-4">
+					<!-- 4. Año y Color (Grid equilibrado) -->
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+						<div>
+							<label class="input-label">
+								{{ 'pages.add-vehicle.year' | translate }}
+							</label>
+							<p-inputNumber
+								[locale]="locale()"
+								id="year"
+								formControlName="year"
+								[min]="0"
+								[max]="9999"
+								[useGrouping]="false"
+								[disabled]="isConsulta"
+								[readonly]="isConsulta"
+								inputStyleClass="input-field"
+								styleClass="w-full"
+							></p-inputNumber>
 						</div>
+						<div>
+							<label class="input-label">
+								{{ 'pages.add-vehicle.color' | translate }}
+							</label>
 
-						<!-- Muestra secundaria de color -->
-						<div 
-							class="w-5 h-5 rounded-full border border-gray-200 dark:border-gray-700 shadow-xs flex-shrink-0" 
-							[style.backgroundColor]="vehicleForm.get('color')?.value"
-						></div>
+							<!-- Recuadro del color con altura exacta de 42px y alternancia limpia de is-readonly -->
+							<div
+								class="input-field flex items-center justify-between h-[42px] !py-0 cursor-pointer select-none"
+								[ngClass]="{ 'is-readonly': isConsulta }"
+								(click)="!isConsulta && openColorPicker(colorPicker, $event)"
+							>
+								<div class="flex items-center gap-3">
+									<p-colorPicker #colorPicker formControlName="color" [disabled]="isConsulta"></p-colorPicker>
+									<span class="text-xs font-mono font-semibold text-gray-800 dark:text-gray-200 uppercase select-none">
+										{{ vehicleForm.get('color')?.value }}
+									</span>
+								</div>
+
+								<!-- Muestra secundaria de color -->
+								<div
+									class="w-5 h-5 rounded-full border border-gray-200 dark:border-gray-700 shadow-xs flex-shrink-0"
+									[style.backgroundColor]="vehicleForm.get('color')?.value"
+								></div>
+							</div>
+						</div>
+					</div>
+
+					<!-- 5. Imagen Selector -->
+					<div class="pt-1">
+						<app-image-selector
+							[imageControl]="imageControl"
+							[label]="'pages.add-vehicle.imagen' | translate"
+							[modoConsulta]="isConsulta"
+						></app-image-selector>
+					</div>
+
+					<!-- 6. Cilindrada (cc) y Potencia (cv) -->
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+						<div>
+							<label class="input-label">
+								{{ 'pages.add-vehicle.cc' | translate }}
+							</label>
+							<p-inputNumber
+								[locale]="locale()"
+								id="cc"
+								formControlName="cc"
+								mode="decimal"
+								[min]="0"
+								[max]="9999"
+								[disabled]="isConsulta"
+								[readonly]="isConsulta"
+								inputStyleClass="input-field"
+								styleClass="w-full"
+							></p-inputNumber>
+						</div>
+						<div>
+							<label class="input-label">
+								{{ 'pages.add-vehicle.cv' | translate }}
+							</label>
+							<p-inputNumber
+								[locale]="locale()"
+								id="cv"
+								formControlName="cv"
+								mode="decimal"
+								[min]="0"
+								[max]="999"
+								[disabled]="isConsulta"
+								[readonly]="isConsulta"
+								inputStyleClass="input-field"
+								styleClass="w-full"
+							></p-inputNumber>
+						</div>
+					</div>
+
+					<app-icon-selector
+						[control]="iconControl"
+						[label]="'pages.add-vehicle.icon' | translate"
+						[options]="optionsIcons"
+						[color]="vehicleForm.get('color')?.value"
+						[readonly]="isConsulta"
+					></app-icon-selector>
+
+					<!-- 8. Observaciones -->
+					<div>
+						<label class="input-label">
+							{{ 'pages.add-vehicle.observ' | translate }}
+						</label>
+						<textarea
+							class="input-field resize-none"
+							rows="3"
+							[placeholder]="'pages.add-vehicle.observ' | translate"
+							formControlName="observaciones"
+							maxlength="200"
+							[readonly]="isConsulta"
+						></textarea>
 					</div>
 				</div>
-			</div>
-
-			<!-- 5. Imagen Selector -->
-			<div class="pt-1">
-				<app-image-selector
-					[imageControl]="imageControl"
-					[label]="'pages.add-vehicle.imagen' | translate"
-					[modoConsulta]="isConsulta"
-				></app-image-selector>
-			</div>
-
-			<!-- 6. Cilindrada (cc) y Potencia (cv) -->
-			<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-				<div>
-					<label class="input-label">
-						{{ 'pages.add-vehicle.cc' | translate }}
-					</label>
-					<p-inputNumber
-						[locale]="locale()"
-						id="cc"
-						formControlName="cc"
-						mode="decimal"
-						[min]="0"
-						[max]="9999"
-						[disabled]="isConsulta"
-						[readonly]="isConsulta"
-						inputStyleClass="input-field"
-						styleClass="w-full"
-					></p-inputNumber>
-				</div>
-				<div>
-					<label class="input-label">
-						{{ 'pages.add-vehicle.cv' | translate }}
-					</label>
-					<p-inputNumber
-						[locale]="locale()"
-						id="cv"
-						formControlName="cv"
-						mode="decimal"
-						[min]="0"
-						[max]="999"
-						[disabled]="isConsulta"
-						[readonly]="isConsulta"
-						inputStyleClass="input-field"
-						styleClass="w-full"
-					></p-inputNumber>
-				</div>
-			</div>
-
-			<!-- 7. Selector de Iconos -->
-			<div>
-				<label class="input-label">
-					{{ 'pages.add-vehicle.icon' | translate }} *
-				</label>
-				
-				<div class="grid grid-cols-4 sm:grid-cols-6 gap-2.5 p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 bg-gray-50/60 dark:bg-gray-900/40 max-h-48 overflow-y-auto">
-					<button
-						type="button"
-						*ngFor="let iconName of optionsIcons"
-						(click)="selectIcon(iconName)"
-						[disabled]="isConsulta"
-						class="h-11 rounded-xl flex items-center justify-center text-xl transition-all duration-150 border select-none disabled:pointer-events-none"
-						[ngClass]="vehicleForm.get('icono')?.value === iconName ? 'bg-primary-500 text-white border-primary-600 shadow-sm shadow-primary-500/30 scale-105' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200/80 dark:border-gray-700/80 hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/40'"
-						[title]="iconName"
-					>
-						<i [class]="iconName" [style.color]="vehicleForm.get('icono')?.value === iconName ? '#ffffff' : (vehicleForm.get('color')?.value || '#48d0b0')"></i>
-					</button>
-				</div>
-
-				<div *ngIf="vehicleForm?.get('icono')?.invalid && vehicleForm?.get('icono')?.touched" class="input-error">
-					{{ 'pages.add-vehicle.validations.icono_required' | translate }}
-				</div>
-			</div>
-
-			<!-- 8. Observaciones -->
-			<div>
-				<label class="input-label">
-					{{ 'pages.add-vehicle.observ' | translate }}
-				</label>
-				<textarea
-					class="input-field resize-none"
-					rows="3"
-					[placeholder]="'pages.add-vehicle.observ' | translate"
-					formControlName="observaciones"
-					maxlength="200"
-					[readonly]="isConsulta"
-				></textarea>
-			</div>
+			</details>
 
 			<!-- 9. Botón de Enviar / Guardar -->
 			<div *ngIf="!isConsulta || isEditing" class="pt-4">

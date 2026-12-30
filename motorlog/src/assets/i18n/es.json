@@ -21,6 +21,7 @@
 			}
 		},
 		"add-vehicle": {
+			"extra_details": "Detalles opcionales",
 			"duplicate_title": "Ya existe un vehículo igual",
 			"duplicate_message": "Coinciden el nombre, la marca y el modelo. Puedes abrir el vehículo existente o guardar otro por separado.",
 			"create_another": "Guardar otro",
@@ -48,8 +49,7 @@
 			"validations": {
 				"vehicle_name_required": "El nombre del vehículo es obligatorio",
 				"brand_required": "La marca es obligatoria",
-				"model_required": "El modelo es obligatorio",
-				"icono_required": "Debes seleccionar un icono para el vehículo"
+				"model_required": "El modelo es obligatorio"
 			}
 		},
 		"vehicle-details": {

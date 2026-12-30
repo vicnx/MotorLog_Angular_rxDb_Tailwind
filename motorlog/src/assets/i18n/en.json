@@ -21,6 +21,7 @@
 			}
 		},
 		"add-vehicle": {
+			"extra_details": "Optional details",
 			"duplicate_title": "Matching vehicle found",
 			"duplicate_message": "The name, brand and model match. Open the existing vehicle or save a separate one.",
 			"create_another": "Save another",
@@ -48,8 +49,7 @@
 			"validations": {
 				"vehicle_name_required": "Vehicle name is required",
 				"brand_required": "Brand is required",
-				"model_required": "Model is required",
-				"icono_required": "You must select an icon"
+				"model_required": "Model is required"
 			}
 		},
 		"vehicle-details": {

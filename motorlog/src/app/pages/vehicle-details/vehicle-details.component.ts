@@ -1,11 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { DataExportImportService } from '@shared/services/dataExportImport.service';
 import { LanguageService } from '@shared/services/language.service';
 import { BaseComponent } from '@shared/base.component';
+import { IconSelectorComponent } from '@shared/components/icon-selector/icon-selector.component';
 import { ImageSelectorComponent } from '@shared/components/image-selector/image-selector.component';
 import { VehicleModel } from '@shared/models/vehicle.model';
 import { NgxSpinnerModule } from 'ngx-spinner';
@@ -34,6 +35,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 		ColorPickerModule,
 		InputNumberModule,
 		ImageSelectorComponent,
+		IconSelectorComponent,
 		BrandLogoPipe,
 		PageHeaderComponent
 	],
@@ -43,7 +45,9 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 	private readonly data = inject(DataExportImportService);
 	readonly locale = inject(LanguageService).locale;
 	optionsBrands: any[] = [];
-	optionsIcons: any[] = [];
+	optionsIcons: string[] = [];
+	readonly iconControl = new FormControl('fas fa-car', { nonNullable: true });
+	private readonly extraFields = viewChild.required<ElementRef<HTMLDetailsElement>>('extraFields');
 
 	formBuilder = inject(FormBuilder);
 	vehicleForm: FormGroup;
@@ -89,17 +93,6 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 		this.vehicleForm.disable();
 	}
 
-	/**
-	 * Selecciona un icono del grid táctil únicamente en modo edición/alta.
-	 */
-	public selectIcon(iconName: string): void {
-		if (this.isConsulta || this.vehicleForm.disabled) {
-			return;
-		}
-		this.vehicleForm.get('icono')?.setValue(iconName);
-		this.vehicleForm.get('icono')?.markAsTouched();
-	}
-
 	public onSubmit(): void {
 		if (this.isConsulta) {
 			return;
@@ -112,6 +105,9 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 			}
 		} else {
 			this.markFieldsAsTouched(this.vehicleForm);
+			if (['year', 'cc', 'cv', 'observaciones'].some(field => this.vehicleForm.get(field)?.invalid)) {
+				this.extraFields().nativeElement.open = true;
+			}
 		}
 	}
 
@@ -174,7 +170,7 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 			imagenMarca: [{ value: '', disabled: true }],
 			cc: ['', [Validators.max(9999)]],
 			cv: ['', [Validators.max(999)]],
-			icono: ['', Validators.required],
+			icono: this.iconControl,
 			observaciones: ['', Validators.maxLength(200)]
 		});
 
