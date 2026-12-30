@@ -3,7 +3,8 @@ import { CommonModule, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { LanguageService } from '@shared/services/language.service';
 import { BackupDialogMsgComponent } from '@shared/components/backup-dialog-msg/backup-dialog-msg.component';
 import { BottomNavComponent } from '@shared/components/bottom-nav/bottom-nav.component';
 import { DevBadgeComponent } from '@shared/components/dev-badge/dev-badge.component';
@@ -17,7 +18,6 @@ import { ThemeService } from '@shared/services/theme.service';
 import { UserService } from '@shared/services/user.service';
 import { VehiclesService } from '@shared/services/vehicles.service';
 import { NgxSpinnerModule } from 'ngx-spinner';
-import { PrimeNGConfig } from 'primeng/api';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { ToastModule } from 'primeng/toast';
 import { DevModeService } from '@shared/services/dev-mode.service';
@@ -59,20 +59,12 @@ export class AppComponent implements OnInit {
 
 	// Services
 	vehiclesApiSvc = inject(VehiclesApiService);
-	translateSvc = inject(TranslateService);
 	userSvc = inject(UserService);
 	vehiclesSvc = inject(VehiclesService);
-	primeNgConfig = inject(PrimeNGConfig);
 
 	constructor() {
 		registerLocaleData(localeEs, 'es-ES');
-		this.translateSvc.addLangs(['en', 'es']);
-		this.translateSvc.setDefaultLang('es');
-		const browserLang = this.translateSvc.getBrowserLang();
-		this.translateSvc.use(browserLang?.match(/en|es/) ? browserLang : 'es');
-		this.translateSvc.get('primeng').subscribe((res) => {
-			this.primeNgConfig.setTranslation(res);
-		});
+		inject(LanguageService);
 		this.vehiclesSvc.getSavedVehicles();
 	}
 

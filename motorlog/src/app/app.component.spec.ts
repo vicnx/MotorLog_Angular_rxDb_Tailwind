@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { LanguageService } from '@shared/services/language.service';
 import { UserService } from '@shared/services/user.service';
 import { VehiclesService } from '@shared/services/vehicles.service';
 import { AppComponent } from './app.component';
@@ -33,6 +34,7 @@ describe('AppComponent', () => {
 				MessageService
 			]
 		});
+		TestBed.overrideProvider(LanguageService, { useValue: {} });
 		TestBed.overrideProvider(UserService, { useValue: user });
 		TestBed.overrideProvider(VehiclesService, { useValue: vehicles });
 	});
