@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, Output, ViewChild, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
@@ -23,7 +23,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 	templateUrl: './data-management.component.html'
 })
 export class DataManagementComponent {
-	@ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
 	@Output() back = new EventEmitter<void>();
 
 	public dataSvc = inject(DataExportImportService);
@@ -35,20 +35,6 @@ export class DataManagementComponent {
 
 	public onBack(): void {
 		this.back.emit();
-	}
-
-	public exportData(): void {
-		this.messageSvc.add({
-			severity: 'success',
-			summary: this.translateSvc.instant('msgs.success_header'),
-			detail: this.translateSvc.instant('pages.settings.export_data.success_msg'),
-			key: 'toast'
-		});
-		this.dataSvc.exportData();
-	}
-
-	public importData(): void {
-		this.fileInput.nativeElement.click();
 	}
 
 	public fixMantIds(): void {

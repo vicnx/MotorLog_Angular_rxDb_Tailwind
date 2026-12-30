@@ -1,5 +1,4 @@
 // styles.scss
-@import url('https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
 @layer tailwind-base, primeng, tailwind-utilities;
 
 @layer tailwind-base {
@@ -289,6 +288,12 @@ body {
 
 .full-width-button .p-button {
   width: 100%;
+}
+
+/* Usa la fuente incluida en MotorLog cuando el CDN no está disponible. */
+.fas {
+  font-family: 'Font Awesome 5 Free', FontAwesome;
+  font-weight: 900;
 }
 
 /* Overrides Globales de Modales PrimeNG (p-dialog & p-confirmDialog) */

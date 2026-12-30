@@ -13,7 +13,7 @@
     type="button"
     (click)="handleClearOrClose()"
     class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1 text-xs flex-shrink-0 transition-colors"
-    title="Cerrar / Limpiar"
+    [title]="'pages.home.clear_search' | translate"
   >
     <i class="fas fa-times"></i>
   </button>

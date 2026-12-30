@@ -319,7 +319,7 @@
 						<i class="fas fa-lock"></i>
 					</div>
 					<div class="pillar-title">Control Total del Usuario</div>
-					<div class="pillar-desc">La copia en Google Drive es voluntaria y solo accede a su propio archivo dentro de la carpeta privada de la app (appDataFolder).</div>
+					<div class="pillar-desc">La copia en Google Drive es voluntaria y solo accede a sus copias dentro de la carpeta privada de la app (appDataFolder).</div>
 				</div>
 			</div>
 
@@ -356,16 +356,16 @@
 				<!-- Sección 3 -->
 				<section>
 					<h2><span class="num-badge">3</span> Integración con la API de Google Drive y Permisos Solicitados</h2>
-					<p>MotorLog ofrece la posibilidad opcional y voluntaria de conectar la cuenta personal de Google Drive del usuario para realizar copias de seguridad y sincronización entre dispositivos. Esta integración solicita exclusivamente los siguientes permisos mínimos:</p>
+					<p>MotorLog ofrece la posibilidad opcional y voluntaria de conectar la cuenta personal de Google Drive del usuario para realizar copias de seguridad y restauración manual. Esta integración solicita exclusivamente los siguientes permisos mínimos:</p>
 					
 					<div class="highlight-box">
 						<div class="box-title" style="color: #065f46;"><i class="fab fa-google-drive"></i> Permiso: drive.appdata (Carpeta privada de datos de la aplicación)</div>
-						<p style="margin: 0; font-size: 12.5px; color: #047857;"><strong>Datos a los que accede:</strong> MotorLog accede a la cuenta de Google Drive del usuario <em>únicamente</em> para leer, crear y actualizar el archivo de copia de seguridad propio de la aplicación (<code>motorLog_backup.json</code>) ubicado en la carpeta privada oculta <code>appDataFolder</code>. MotorLog <strong>NO</strong> tiene acceso, no lee, no modifica ni elimina ningún otro archivo, documento, foto o carpeta de tu Google Drive.</p>
+						<p style="margin: 0; font-size: 12.5px; color: #047857;"><strong>Datos a los que accede:</strong> MotorLog accede a la cuenta de Google Drive del usuario <em>únicamente</em> para leer, crear y actualizar el archivo de copia de seguridad propio de la aplicación (<code>motorLog_backup.json, motorLog_backup_v2.json</code>) ubicado en la carpeta privada oculta <code>appDataFolder</code>. MotorLog <strong>NO</strong> tiene acceso, no lee, no modifica ni elimina ningún otro archivo, documento, foto o carpeta de tu Google Drive.</p>
 					</div>
 
 					<div class="highlight-box">
 						<div class="box-title" style="color: #065f46;"><i class="fas fa-envelope"></i> Permiso: userinfo.email</div>
-						<p style="margin: 0; font-size: 12.5px; color: #047857;">Permite obtener la dirección de correo electrónico del usuario únicamente para mostrarla en la pantalla de Ajustes de la aplicación y confirmar visualmente qué cuenta de Google se encuentra conectada.</p>
+						<p style="margin: 0; font-size: 12.5px; color: #047857;">Permite identificar la cuenta conectada. El navegador recuerda el correo hasta que desconectes u olvides la cuenta.</p>
 					</div>
 
 					<h3 style="font-size: 14px; font-weight: 700; margin: 16px 0 6px 0;">Finalidad del Uso de los Datos de Google:</h3>
@@ -403,9 +403,9 @@
 					<p>El usuario mantiene el control total sobre su información y puede ejercer sus derechos de eliminación en cualquier momento:</p>
 					<ul>
 						<li><strong>Eliminación de Datos Locales:</strong> Puedes borrar todos los datos almacenados en tu navegador desde la aplicación accediendo a <em>Ajustes &gt; Borrar datos</em>.</li>
-						<li><strong>Eliminación de la Copia en Google Drive:</strong> Puedes borrar el archivo de copia de seguridad (<code>motorLog_backup.json</code>) en cualquier momento desde la propia app o eliminando los datos de la app en la configuración de almacenamiento de Google Drive.</li>
+						<li><strong>Copias en Google Drive:</strong> MotorLog conserva las diez copias más recientes tras verificar cada nueva copia. Puedes eliminarlas desde la gestión de aplicaciones de Google Drive.</li>
 						<li><strong>Revocación de Permisos de Google:</strong> Puedes revocar el acceso concedido a MotorLog en cualquier instante visitando la página de seguridad de tu cuenta de Google: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
-						<li><strong>Exportación y Portabilidad:</strong> Puedes descargar una copia completa de tus registros en formato estándar JSON en cualquier momento desde los Ajustes.</li>
+						<li><strong>Restauración:</strong> Puedes revisar y restaurar tus copias desde Ajustes.</li>
 					</ul>
 				</section>
 
@@ -457,7 +457,7 @@
 						<i class="fas fa-lock"></i>
 					</div>
 					<div class="pillar-title">Total User Control</div>
-					<div class="pillar-desc">Google Drive synchronization is voluntary and only accesses its own file inside the private appDataFolder.</div>
+					<div class="pillar-desc">Google Drive synchronization is voluntary and only accesses its own backups inside the private appDataFolder.</div>
 				</div>
 			</div>
 
@@ -498,12 +498,12 @@
 					
 					<div class="highlight-box">
 						<div class="box-title" style="color: #065f46;"><i class="fab fa-google-drive"></i> Scope: drive.appdata (Application-specific data folder)</div>
-						<p style="margin: 0; font-size: 12.5px; color: #047857;"><strong>Accessed Data:</strong> MotorLog accesses the user's Google Drive account <em>solely</em> to read, create, and update the application's own backup file (<code>motorLog_backup.json</code>) inside the hidden private <code>appDataFolder</code>. MotorLog <strong>CANNOT</strong> access, view, modify, or delete any other files, folders, photos, or documents in your Google Drive.</p>
+						<p style="margin: 0; font-size: 12.5px; color: #047857;"><strong>Accessed Data:</strong> MotorLog accesses the user's Google Drive account <em>solely</em> to read, create, and update the application's own backup file (<code>motorLog_backup.json, motorLog_backup_v2.json</code>) inside the hidden private <code>appDataFolder</code>. MotorLog <strong>CANNOT</strong> access, view, modify, or delete any other files, folders, photos, or documents in your Google Drive.</p>
 					</div>
 
 					<div class="highlight-box">
 						<div class="box-title" style="color: #065f46;"><i class="fas fa-envelope"></i> Scope: userinfo.email</div>
-						<p style="margin: 0; font-size: 12.5px; color: #047857;">Allows retrieving the user's email address solely to display it in the app's Settings interface so the user can visually identify the connected Google account.</p>
+						<p style="margin: 0; font-size: 12.5px; color: #047857;">Allows retrieving the user's email address to identify the connected account. The browser remembers the address until you disconnect or forget the account.</p>
 					</div>
 
 					<h3 style="font-size: 14px; font-weight: 700; margin: 16px 0 6px 0;">Purpose of Google User Data:</h3>
@@ -541,9 +541,9 @@
 					<p>Users maintain full ownership and control over their data at all times:</p>
 					<ul>
 						<li><strong>Local Data Deletion:</strong> You can wipe all data stored in your browser by going to <em>Settings &gt; Clear data</em>.</li>
-						<li><strong>Google Drive Backup Deletion:</strong> You can delete your backup file (<code>motorLog_backup.json</code>) directly from the application or by managing connected apps in Google Drive settings.</li>
+						<li><strong>Google Drive backups:</strong> MotorLog keeps the ten most recent backups after verifying each new copy. You can delete them by managing connected apps in Google Drive.</li>
 						<li><strong>Revoking Google Access:</strong> You can revoke MotorLog's access permissions at any time through Google Account Security: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
-						<li><strong>Data Portability:</strong> You can export and download a full JSON copy of your maintenance data at any time from Settings.</li>
+						<li><strong>Restoration:</strong> You can review and restore your backups in Settings.</li>
 					</ul>
 				</section>
 

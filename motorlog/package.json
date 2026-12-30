@@ -1,6 +1,6 @@
 {
 	"name": "motorlog",
-	"version": "1.7.2",
+	"version": "1.8.0",
 	"scripts": {
 		"ng": "ng",
 		"start": "ng serve",
@@ -23,6 +23,7 @@
 		"@angular/platform-browser": "^17.2.4",
 		"@angular/platform-browser-dynamic": "^17.2.4",
 		"@angular/router": "^17.2.4",
+		"@angular/service-worker": "17.3.12",
 		"@dicebear/collection": "^7.0.1",
 		"@dicebear/core": "^7.0.1",
 		"@ngx-translate/core": "^15.0.0",

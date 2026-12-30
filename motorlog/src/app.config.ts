@@ -1,3 +1,5 @@
+import { provideServiceWorker } from '@angular/service-worker';
+import { environment } from './environments/environment';
 import { HttpClientModule, HttpBackend, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { APP_INITIALIZER, ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -30,6 +32,7 @@ export const appConfig: ApplicationConfig = {
             BrowserAnimationsModule
         ),
         provideRouter(routes, withHashLocation()),
+        provideServiceWorker('ngsw-worker.js', { enabled: environment.production, registrationStrategy: 'registerWhenStable:30000' }),
         { provide: APP_INITIALIZER, useFactory: () => initDatabase, multi: true }
     ]
 };

@@ -24,7 +24,7 @@
 						"polyfills": ["zone.js"],
 						"tsConfig": "tsconfig.app.json",
 						"inlineStyleLanguage": "scss",
-						"assets": ["src/favicon.ico", "src/assets", "src/privacy-policy.html", "src/terms-of-service.html"],
+						"assets": ["src/favicon.ico", "src/manifest.webmanifest", "src/assets", "src/privacy-policy.html", "src/terms-of-service.html"],
 						"styles": [
 							"src/styles.scss",
 							"node_modules/primeng/resources/themes/lara-light-purple/theme.css",
@@ -54,6 +54,9 @@
 									"maximumError": "4kb"
 								}
 							],
+							"optimization": { "scripts": true, "styles": { "minify": true, "inlineCritical": false }, "fonts": false },
+							"serviceWorker": true,
+							"ngswConfigPath": "ngsw-config.json",
 							"outputHashing": "all"
 						},
 						"development": {

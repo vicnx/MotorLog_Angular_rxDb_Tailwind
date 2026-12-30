@@ -1,0 +1,25 @@
+@if (settings() || updates.ready()) {
+	<section class="card-container !p-4 space-y-3 text-sm" [ngClass]="settings() ? '' : 'mx-3 !w-auto'">
+		@if (settings()) {
+			<h2 class="font-bold">{{ 'updates.title' | translate }}</h2>
+			<p class="text-xs text-gray-500 dark:text-gray-400">{{ 'updates.installed' | translate: {version} }}</p>
+		}
+		@if (updates.ready() && settings()) {
+			<p role="status">{{ 'updates.ready' | translate }}</p>
+		} @else if (updates.ready()) {
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<p role="status">{{ (drive.isSyncing() ? 'updates.wait' : 'updates.ready') | translate }}</p>
+				<button type="button" class="btn-primary !py-2 !px-3 text-xs" [disabled]="drive.isSyncing()" (click)="apply()">
+					{{ 'updates.apply' | translate }}
+				</button>
+			</div>
+		} @else if (updates.enabled) {
+			<button type="button" class="btn-secondary !py-2 !px-3 text-xs" [disabled]="updates.status() === 'checking'" (click)="updates.check(true)">
+				{{ 'updates.search' | translate }}
+			</button>
+			<p role="status" class="text-xs text-gray-500 dark:text-gray-400">{{ ('updates.' + updates.status()) | translate }}</p>
+		} @else {
+			<p class="text-xs text-gray-500 dark:text-gray-400">{{ 'updates.disabled' | translate }}</p>
+		}
+	</section>
+}

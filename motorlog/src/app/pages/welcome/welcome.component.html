@@ -45,7 +45,7 @@
 						name="userName" 
 						formControlName="userName" 
 						required 
-						placeholder="Nombre de usuario" 
+						[placeholder]="'welcome.title' | translate"
 						class="input-field text-center font-medium" 
 						[maxlength]="const.form.inputText.maxLength" 
 					/>
@@ -67,34 +67,14 @@
 			</button>
 		</div>
 
-		<!-- Sección de Importación Integrada -->
+		<!-- Recuperación desde Drive -->
 		@if (!userSvc.userExistOnBd()) {
 			<div class="w-full mt-8 pt-6 border-t border-gray-100 dark:border-gray-700/60 flex flex-col items-center">
 				<p class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3">
 					{{ 'welcome.importText' | translate }}
 				</p>
 
-				<div class="grid grid-cols-2 gap-2.5 w-full">
-					<!-- Botón JSON Local -->
-					<button 
-						type="button" 
-						(click)="importData()"
-						class="btn-secondary py-2 px-3 text-xs flex items-center justify-center gap-2"
-					>
-						<i class="fas fa-file-import text-primary-500"></i>
-						<span>JSON Local</span>
-					</button>
-
-					<!-- Botón Google Drive -->
-					<button 
-						type="button" 
-						(click)="restoreFromGDrive()"
-						class="btn-secondary py-2 px-3 text-xs flex items-center justify-center gap-2"
-					>
-						<img src="assets/images/google-drive.png" alt="Google Drive" class="w-3.5 h-3.5 object-contain" />
-						<span>{{ 'welcome.gdrive_import' | translate }}</span>
-					</button>
-				</div>
+				<app-gdrive-card [restoreOnly]="true"></app-gdrive-card>
 			</div>
 		}
 
@@ -123,5 +103,4 @@
 	<app-welcome-dialog-info></app-welcome-dialog-info>
 	<app-dev-mode-dialog [(visible)]="showDevDialog" (success)="onDevModeActivated()"></app-dev-mode-dialog>
 	<p-toast key="toast" position="top-center"></p-toast>
-	<input type="file" #fileInput (change)="dataSvc.onFileSelected($event)" style="display:none;" accept=".json" />
 </form>

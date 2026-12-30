@@ -1,3 +1,4 @@
+import { AppUpdateComponent } from '@shared/components/app-update/app-update.component';
 import { CommonModule, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { Component, OnInit, inject } from '@angular/core';
@@ -28,6 +29,7 @@ import { VehiclesApiService } from './api/vehicles_api.service';
 	styleUrls: ['./app.component.scss'],
 	standalone: true,
 	imports: [
+		AppUpdateComponent,
 		RouterOutlet,
 		CommonModule,
 		NgxSpinnerModule,

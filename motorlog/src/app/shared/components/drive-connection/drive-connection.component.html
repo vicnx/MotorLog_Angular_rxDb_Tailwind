@@ -1,0 +1,31 @@
+@if (auth.account()) {
+	<details class="rounded-xl bg-gray-50 dark:bg-gray-800 p-3">
+		<summary class="cursor-pointer break-all text-xs font-semibold">{{ auth.account() }}</summary>
+		<div class="mt-3 flex flex-wrap gap-2">
+			<button class="btn-secondary !py-2 !px-3 text-xs" type="button" [disabled]="drive.isSyncing()" (click)="drive.connect(true)">
+				{{ 'drive.change' | translate }}
+			</button>
+			<button class="text-xs text-red-500 font-semibold" type="button" [disabled]="drive.isSyncing()" (click)="drive.disconnect()">
+				{{ 'drive.disconnect' | translate }}
+			</button>
+		</div>
+	</details>
+} @else {
+	@if (auth.remembered()) {
+		<p class="break-all font-semibold text-xs">{{ auth.remembered() }}</p>
+	}
+	<p class="text-xs text-gray-500 dark:text-gray-400">
+		{{ (!auth.secure ? 'drive.secure' : auth.remembered() ? 'drive.renew_info' : 'drive.info') | translate }}
+	</p>
+	@if (auth.secure) {
+		<button class="btn-primary w-full mt-3 !py-2.5 text-xs" type="button" [disabled]="drive.isSyncing()" (click)="drive.connect()">
+			{{ (auth.remembered() ? 'drive.renew' : 'drive.link') | translate }}
+		</button>
+	}
+	<div class="mt-3 flex flex-wrap justify-between gap-2 text-xs">
+		<a class="underline" href="privacy-policy.html" target="_blank" rel="noopener noreferrer">{{ 'pages.privacy.link' | translate }}</a>
+		@if (auth.remembered()) {
+			<button type="button" [disabled]="drive.isSyncing()" (click)="drive.disconnect()">{{ 'drive.forget' | translate }}</button>
+		}
+	</div>
+}

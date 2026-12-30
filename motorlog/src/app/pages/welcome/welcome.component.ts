@@ -1,13 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, ViewChild, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
 import { WelcomeDialogInfoComponent } from '@shared/components/welcome-dialog-info/welcome-dialog-info.component';
-import { DataExportImportService } from '@shared/services/dataExportImport.service';
-import { GDriveService } from '@shared/services/gdrive.service';
-import { UserService } from '@shared/services/user.service';
+import { GDriveCardComponent } from '@shared/components/gdrive-card/gdrive-card.component';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
@@ -18,6 +16,7 @@ import { DevModeDialogComponent } from '@shared/components/dev-mode-dialog/dev-m
 	selector: 'welcome-page',
 	standalone: true,
 	imports: [
+		GDriveCardComponent,
 		CommonModule,
 		TranslateModule,
 		ReactiveFormsModule,
@@ -34,9 +33,6 @@ import { DevModeDialogComponent } from '@shared/components/dev-mode-dialog/dev-m
 export class WelcomeComponent extends BaseComponent implements OnInit {
 	public welcomeImg: string = 'assets/images/welcome.svg';
 	public loginForm: FormGroup;
-	@ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
-	dataSvc = inject(DataExportImportService);
-	gdriveSvc = inject(GDriveService);
 	showDevDialog: boolean = false;
 	logoTapCount: number = 0;
 
@@ -83,33 +79,6 @@ export class WelcomeComponent extends BaseComponent implements OnInit {
 			return;
 		}
 		this.registerUser();
-	}
-
-	public importData(): void {
-		this.fileInput.nativeElement.click();
-	}
-
-	public async restoreFromGDrive(): Promise<void> {
-		this.spinnerSvc.show();
-		try {
-			if (!this.gdriveSvc.isLoggedIn()) {
-				this.gdriveSvc.login(async () => {
-					const content = await this.gdriveSvc.downloadBackupContent();
-					if (content) {
-						await this.dataSvc.importDataFromJsonString(content);
-					}
-				});
-			} else {
-				const content = await this.gdriveSvc.downloadBackupContent();
-				if (content) {
-					await this.dataSvc.importDataFromJsonString(content);
-				}
-			}
-		} catch (err) {
-			console.error('Error al restaurar desde Google Drive en pantalla de inicio:', err);
-		} finally {
-			this.spinnerSvc.hide();
-		}
 	}
 
 	public goToPrivacyPolicy(): void {

@@ -1,3 +1,4 @@
+import { AppUpdateComponent } from '@shared/components/app-update/app-update.component';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,6 +19,7 @@ export type SettingsView = 'main' | 'data' | 'dev';
 	standalone: true,
 	templateUrl: './settings.component.html',
 	imports: [
+		AppUpdateComponent,
 		CommonModule,
 		TranslateModule,
 		ActionRowComponent,
@@ -39,7 +41,9 @@ export class SettingsComponent extends BaseComponent implements OnInit {
 		this.userSvc.page.set('pages.settings.settings');
 
 		this.route.queryParams.subscribe((params: Params) => {
-			if (params['view'] === 'dev' && this.devModeSvc.isDevModeActive()) {
+			if (params['view'] === 'data') {
+				this.currentView = 'data';
+			} else if (params['view'] === 'dev' && this.devModeSvc.isDevModeActive()) {
 				this.currentView = 'dev';
 			}
 		});

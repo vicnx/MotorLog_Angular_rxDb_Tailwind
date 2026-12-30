@@ -1,0 +1,16 @@
+<h4 #heading tabindex="-1" class="font-semibold">{{ 'drive.preview' | translate }}</h4>
+<time class="text-xs" [attr.datetime]="selected().copy.modifiedTime">{{ selected().copy.modifiedTime | date:'dd/MM/yyyy HH:mm' }}</time>
+<dl class="rounded-xl bg-gray-50 dark:bg-gray-800 p-3 text-xs space-y-2">
+	<div class="flex justify-between gap-2"><dt>{{ 'drive.profile' | translate }}</dt><dd class="break-all">{{ selected().data.user[0].name }}</dd></div>
+	<div class="flex justify-between gap-2"><dt>{{ 'drive.vehicles' | translate }}</dt><dd>{{ selected().data.vehicles.length }}</dd></div>
+	<div class="flex justify-between gap-2"><dt>{{ 'drive.maintenance' | translate }}</dt><dd>{{ total() }}</dd></div>
+</dl>
+<p class="rounded-xl bg-amber-50 dark:bg-amber-900/20 p-3 text-xs">{{ 'drive.warning' | translate }}</p>
+<div class="flex flex-wrap gap-2">
+	<button type="button" class="btn-secondary !py-2 !px-3 text-xs" [disabled]="drive.isSyncing()" (click)="drive.cancel()">
+		{{ 'drive.cancel' | translate }}
+	</button>
+	<button type="button" class="btn-primary !py-2 !px-3 text-xs" [disabled]="drive.isSyncing() || !drive.auth.account()" (click)="drive.restore()">
+		{{ 'drive.restore_copy' | translate }}
+	</button>
+</div>

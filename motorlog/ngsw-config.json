@@ -1,0 +1,27 @@
+{
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "urls": ["https://use.fontawesome.com/releases/v5.15.4/**"],
+        "files": [
+          "/index.html",
+          "/favicon.ico",
+          "/manifest.webmanifest",
+          "/*.js",
+          "/*.css",
+          "/*.woff*",
+          "/*.ttf",
+          "/assets/i18n/*.json",
+          "/assets/data/*.json",
+          "/assets/images/**",
+          "/*.svg",
+          "/privacy-policy.html",
+          "/terms-of-service.html"
+        ]
+      }
+    }
+  ]
+}

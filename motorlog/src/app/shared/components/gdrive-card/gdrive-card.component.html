@@ -1,96 +1,23 @@
-<div class="w-full bg-white dark:bg-gray-800/90 border border-gray-200/70 dark:border-gray-700/70 rounded-2xl p-4 sm:p-5 shadow-sm transition-all">
-  
-  <!-- Encabezado de la tarjeta -->
-  <div class="flex items-start justify-between gap-3 mb-4">
-    <div class="flex items-center space-x-3.5">
-      <!-- Icono de Google Drive desde la imagen en assets -->
-      <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center flex-shrink-0 border border-emerald-100 dark:border-emerald-900/30 p-2 shadow-xs">
-        <img src="assets/images/google-drive.png" alt="Google Drive" class="w-full h-full object-contain" />
-      </div>
-
-      <div>
-        <h3 class="font-bold text-gray-900 dark:text-white text-sm tracking-tight">
-          {{ 'pages.settings.gdrive.title' | translate }}
-        </h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-          {{ 'pages.settings.gdrive.description' | translate }}
-        </p>
-      </div>
-    </div>
-
-    <!-- Indicador de estado de conexión -->
-    <div *ngIf="gdriveSvc.isLoggedIn()" class="flex items-center space-x-1.5 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-      </span>
-      <span>{{ 'pages.settings.gdrive.status_connected' | translate }}</span>
-    </div>
-  </div>
-
-  <!-- Estado 1: Desconectado -> Botón oficial de login -->
-  <div *ngIf="!gdriveSvc.isLoggedIn()" class="mt-2">
-    <button 
-      type="button"
-      (click)="connectGDrive()" 
-      class="btn-secondary w-full flex items-center justify-center gap-3"
-    >
-      <img src="assets/images/google-drive.png" alt="Google Drive" class="w-5 h-5 object-contain" />
-      <span>{{ 'pages.settings.gdrive.connect' | translate }}</span>
-    </button>
-  </div>
-
-  <!-- Estado 2: Conectado -> Info de usuario y acciones de copia -->
-  <div *ngIf="gdriveSvc.isLoggedIn()" class="space-y-3 pt-3.5 border-t border-gray-100 dark:border-gray-700/60">
-    <!-- Email del usuario -->
-    <div class="flex items-center justify-between text-xs">
-      <span class="text-gray-500 dark:text-gray-400 font-medium">{{ 'pages.settings.gdrive.account' | translate }}:</span>
-      <span class="text-gray-900 dark:text-gray-200 font-semibold truncate max-w-[200px]">
-        {{ gdriveSvc.userEmail() }}
-      </span>
-    </div>
-
-    <!-- Fecha del último backup -->
-    <div *ngIf="gdriveSvc.lastBackupDate()" class="flex items-center justify-between text-xs bg-gray-50/80 dark:bg-gray-800/60 p-2.5 rounded-xl border border-gray-100 dark:border-gray-700/60">
-      <span class="text-gray-500 dark:text-gray-400">{{ 'pages.settings.gdrive.last_backup_label' | translate }}:</span>
-      <span class="text-gray-800 dark:text-gray-200 font-semibold">
-        {{ gdriveSvc.lastBackupDate() | date:'dd/MM/yyyy HH:mm' }}
-      </span>
-    </div>
-
-    <!-- Botones de Acción (Bulbasaur Green .btn-primary) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-      <button 
-        type="button"
-        (click)="uploadToGDrive()" 
-        [disabled]="gdriveSvc.isSyncing()"
-        class="btn-primary !py-2.5 !px-3 text-xs w-full flex items-center justify-center gap-2"
-      >
-        <i class="fas fa-cloud-upload-alt text-sm"></i>
-        <span>{{ 'pages.settings.gdrive.upload' | translate }}</span>
-      </button>
-
-      <button 
-        type="button"
-        (click)="restoreFromGDrive()" 
-        [disabled]="gdriveSvc.isSyncing()"
-        class="btn-secondary !py-2.5 !px-3 text-xs w-full flex items-center justify-center gap-2"
-      >
-        <i class="fas fa-cloud-download-alt text-sm"></i>
-        <span>{{ 'pages.settings.gdrive.download' | translate }}</span>
-      </button>
-    </div>
-
-    <!-- Botón Desconectar -->
-    <div class="flex justify-end pt-1">
-      <button 
-        type="button"
-        (click)="disconnectGDrive()" 
-        class="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-semibold transition hover:underline"
-      >
-        {{ 'pages.settings.gdrive.disconnect' | translate }}
-      </button>
-    </div>
-  </div>
-
-</div>
+<section class="card-container !p-4 space-y-4 text-sm">
+	<header class="flex items-center gap-3">
+		<img src="assets/images/google-drive.png" alt="" class="w-8 h-8 object-contain" />
+		<h3 class="font-bold">{{ 'drive.title' | translate }}</h3>
+	</header>
+	@if (drive.preview(); as selected) {
+		<app-drive-preview [selected]="selected"></app-drive-preview>
+	} @else {
+		<app-drive-connection></app-drive-connection>
+		@if (drive.auth.account()) {
+			<app-drive-history [restoreOnly]="restoreOnly()"></app-drive-history>
+		}
+	}
+	@if (drive.operation(); as operation) {
+		<p role="status" class="text-xs text-gray-500 dark:text-gray-400">{{ ('drive.' + operation) | translate }}</p>
+	}
+	@if (drive.message()) {
+		<p role="status" class="text-xs text-primary-500">{{ ('drive.' + drive.message()) | translate }}</p>
+	}
+	@if (drive.error()) {
+		<p role="alert" class="text-xs text-red-600 dark:text-red-400">{{ ('drive.' + drive.error()) | translate }}</p>
+	}
+</section>

@@ -2,7 +2,7 @@
   "menuItems": [
     {
       "route": "/home",
-      "icon": "fas fa-stream",
+      "icon": "fas fa-list-ul",
       "labelKey": "NAVBAR.HOME"
     },
     {

@@ -7,22 +7,22 @@
              bg-gray-50 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/80
              hover:bg-gray-100 dark:hover:bg-gray-700 shadow-sm
              focus:outline-none transition-all overflow-hidden">
-      <img *ngIf="avatar" [src]="avatar" alt="Avatar" class="w-full h-full object-cover" />
+      <img *ngIf="avatar" [src]="avatar" [alt]="'pages.settings.profile' | translate" class="w-full h-full object-cover" />
       <i *ngIf="!avatar" class="fas fa-user text-gray-400"></i>
     </button>
   </div>
 </div>
 
 <!-- Botones de acción flotantes (Buscador Standalone + Añadir) centrados y alineados con max-w-screen-md en PC y móvil -->
-<div *ngIf="isHomePage" class="fixed top-3 left-0 right-0 z-50 pointer-events-none">
+<div *ngIf="isHomePage" class="fixed top-[calc(env(safe-area-inset-top)+0.75rem)] left-0 right-0 z-50 pointer-events-none">
   <div class="max-w-screen-md mx-auto px-3 sm:px-4 flex justify-end">
     
     <!-- Contenedor flotante -->
     <div
       class="pointer-events-auto flex items-center gap-1.5 transition-all duration-300 rounded-full"
       [ngClass]="[
-        vehicleSvc.isSearchOpen() ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg border border-gray-200/80 dark:border-gray-700/80 p-1 pl-3' : '',
-        !vehicleSvc.isSearchOpen() && isScrolled ? 'translate-x-0 bg-white/85 dark:bg-gray-900/85 backdrop-blur-md shadow-lg border border-gray-200/70 dark:border-gray-700/70 p-1.5' : '',
+        vehicleSvc.isSearchOpen() ? 'bg-white dark:bg-gray-900 shadow-lg border border-gray-200/80 dark:border-gray-700/80 p-1 pl-3' : '',
+        !vehicleSvc.isSearchOpen() && isScrolled ? 'translate-x-0 bg-white dark:bg-gray-900 shadow-lg border border-gray-200/70 dark:border-gray-700/70 p-1.5' : '',
         !vehicleSvc.isSearchOpen() && !isScrolled ? '-translate-x-[3.25rem] sm:-translate-x-[3.5rem] bg-transparent p-0 border-transparent shadow-none' : ''
       ]"
     >
@@ -44,7 +44,7 @@
                text-white shadow-md shadow-primary-500/25
                transition-all duration-200 active:scale-95 flex-shrink-0
                focus:outline-none focus:ring-2 focus:ring-primary-500/30"
-        aria-label="Añadir Mantenimiento"
+        [attr.aria-label]="'pages.mant-details.add-mant.title' | translate"
       >
         <i class="fas fa-plus text-sm"></i>
       </button>

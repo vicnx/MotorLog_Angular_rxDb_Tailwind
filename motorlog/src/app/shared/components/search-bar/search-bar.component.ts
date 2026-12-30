@@ -21,7 +21,7 @@ export class SearchBarComponent {
 	@Input() placeholder: string = 'pages.home.search_placeholder';
 
 	/** Clave i18n o texto para el tooltip / aria-label del botón de apertura */
-	@Input() buttonAriaLabel: string = 'Buscar';
+	@Input() buttonAriaLabel: string = 'pages.home.search_placeholder';
 
 	/** Ancho personalizado del input desplegado */
 	@Input() widthClass: string = 'w-48 sm:w-64';

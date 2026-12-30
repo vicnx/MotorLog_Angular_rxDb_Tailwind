@@ -1,0 +1,51 @@
+@if (drive.latest(); as latest) {
+	<div class="text-xs space-y-1">
+		<h4 class="text-gray-500 dark:text-gray-400">{{ 'drive.latest' | translate }}</h4>
+		<time class="font-semibold" [attr.datetime]="latest.modifiedTime">{{ latest.modifiedTime | date:'dd/MM/yyyy HH:mm' }}</time>
+		<p>{{ (drive.nextPage() ? 'drive.more_count' : 'drive.count') | translate: { count: drive.copies().length } }}</p>
+	</div>
+	@if (drive.different()) {
+		<p class="rounded-xl bg-amber-50 dark:bg-amber-900/20 p-3 text-xs">{{ 'drive.different' | translate }}</p>
+	}
+} @else if (!drive.isSyncing() && !drive.error()) {
+	<p class="text-xs">{{ 'drive.empty' | translate }}</p>
+}
+@if (!restoreOnly()) {
+	<p class="text-xs text-gray-500 dark:text-gray-400">{{ 'drive.retention' | translate: { limit } }}</p>
+}
+<div class="flex flex-wrap gap-2">
+	@if (!restoreOnly()) {
+		<button type="button" class="!py-2.5 !px-3 text-xs" [ngClass]="drive.different() ? 'btn-secondary' : 'btn-primary'"
+			[disabled]="drive.isSyncing()" (click)="drive.save()">
+			<i class="fas fa-cloud-upload mr-1"></i>
+			{{ (drive.different() ? 'drive.separate' : 'drive.save_copy') | translate }}
+		</button>
+	}
+	@if (drive.latest(); as latest) {
+		<button type="button" class="!py-2.5 !px-3 text-xs" [ngClass]="drive.different() || restoreOnly() ? 'btn-primary' : 'btn-secondary'"
+			[disabled]="drive.isSyncing()" (click)="drive.review(latest)">
+			{{ 'drive.review_latest' | translate }}
+		</button>
+	}
+</div>
+@if (drive.copies().length > 1 || drive.nextPage()) {
+	<details class="border-t border-gray-200 dark:border-gray-700 pt-3">
+		<summary class="cursor-pointer font-semibold text-xs">{{ 'drive.previous' | translate }}</summary>
+		@for (copy of drive.previous(); track copy.id) {
+			<div class="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+				<time [attr.datetime]="copy.modifiedTime">{{ copy.modifiedTime | date:'dd/MM/yyyy HH:mm' }}</time>
+				<button type="button" class="btn-secondary !py-2 !px-3" [disabled]="drive.isSyncing()" (click)="drive.review(copy)">
+					{{ 'drive.review' | translate }}
+				</button>
+			</div>
+		}
+		@if (drive.nextPage(); as token) {
+			<button type="button" class="text-xs font-semibold" [disabled]="drive.isSyncing()" (click)="drive.refresh(token)">
+				{{ 'drive.more' | translate }}
+			</button>
+		}
+	</details>
+}
+<button type="button" class="text-xs font-semibold text-primary-500" [disabled]="drive.isSyncing()" (click)="drive.refresh()">
+	<i class="fas fa-refresh mr-1"></i>{{ 'drive.refresh' | translate }}
+</button>

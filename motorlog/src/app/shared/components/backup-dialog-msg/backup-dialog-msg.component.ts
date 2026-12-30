@@ -37,6 +37,6 @@ export class BackupDialogMsgComponent {
 	 */
 	public goToSettings(): void {
 		this.hideDialog();
-		this.router.navigate([CONSTANTS.routes.settings]);
+		this.router.navigate([CONSTANTS.routes.settings], { queryParams: { view: "data" } });
 	}
 }
