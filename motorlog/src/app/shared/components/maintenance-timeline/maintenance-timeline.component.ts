@@ -3,6 +3,7 @@ import { CommonModule, formatDate } from '@angular/common';
 import { Component, effect, inject, output, Signal } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
+import { VehicleEmptyStateComponent } from '@shared/components/vehicle-empty-state/vehicle-empty-state.component';
 import { BaseComponent } from '@shared/base.component';
 import { Maintenance, ServiceTypeItem } from '@shared/models/maintenance.model';
 import { VehicleModel } from '@shared/models/vehicle.model';
@@ -20,6 +21,7 @@ export interface GroupedMaintenanceItem {
 	templateUrl: './maintenance-timeline.component.html',
 	standalone: true,
 	imports: [
+		VehicleEmptyStateComponent,
 		CommonModule,
 		TranslateModule
 	],

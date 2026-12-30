@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
+import { VehicleEmptyStateComponent } from '@shared/components/vehicle-empty-state/vehicle-empty-state.component';
 import { BaseComponent } from '@shared/base.component';
 import { VehicleModel } from '@shared/models/vehicle.model';
 import { CapitalizeFirstPipe } from '@shared/pipes/capitalize-first.pipe';
@@ -10,6 +11,7 @@ import { CapitalizeFirstPipe } from '@shared/pipes/capitalize-first.pipe';
 	selector: 'app-vehicles-list',
 	standalone: true,
 	imports: [
+		VehicleEmptyStateComponent,
 		CommonModule,
 		TranslateModule,
 		CapitalizeFirstPipe

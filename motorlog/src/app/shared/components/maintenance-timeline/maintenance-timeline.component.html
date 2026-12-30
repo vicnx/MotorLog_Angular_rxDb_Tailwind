@@ -140,12 +140,5 @@
 </div>
 
 } @else {
-<div class="flex flex-col items-center justify-center text-center py-12 px-4 animate-fadeIn">
-	<div class="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center text-xl mb-3">
-		<i class="fas fa-car"></i>
-	</div>
-	<p class="text-sm font-medium text-gray-600 dark:text-gray-300">
-		{{ 'pages.home.no_vehicles' | translate }}
-	</p>
-</div>
+	<app-vehicle-empty-state></app-vehicle-empty-state>
 }

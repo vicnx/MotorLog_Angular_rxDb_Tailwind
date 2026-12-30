@@ -82,25 +82,7 @@
 
 	<!-- Estado Vacío (Empty State) -->
 	<ng-template #emptyState>
-		<div class="card-container flex flex-col items-center justify-center text-center py-12 px-4 shadow-sm">
-			<div class="w-14 h-14 rounded-2xl bg-primary-50 dark:bg-primary-950/40 text-primary-500 flex items-center justify-center text-2xl mb-4 border border-primary-100 dark:border-primary-900/30">
-				<i class="fas fa-car-side"></i>
-			</div>
-			<h3 class="font-bold text-base text-gray-900 dark:text-white mb-1">
-				{{ 'pages.home.no_vehicles' | translate }}
-			</h3>
-			<p class="text-xs text-gray-500 dark:text-gray-400 max-w-xs mb-6">
-				{{ 'pages.vehicles-list.no_vehicles_desc' | translate }}
-			</p>
-			<button 
-				type="button" 
-				(click)="goToAddVehicle()" 
-				class="btn-primary flex items-center gap-2 !py-2.5 !px-5"
-			>
-				<i class="fas fa-plus text-xs"></i>
-				<span>{{ 'pages.vehicles-list.add_first_vehicle' | translate }}</span>
-			</button>
-		</div>
+		<app-vehicle-empty-state></app-vehicle-empty-state>
 	</ng-template>
 
 </div>

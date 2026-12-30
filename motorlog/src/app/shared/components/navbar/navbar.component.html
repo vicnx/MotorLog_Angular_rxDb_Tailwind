@@ -14,7 +14,7 @@
 </div>
 
 <!-- Botones de acción flotantes (Buscador Standalone + Añadir) centrados y alineados con max-w-screen-md en PC y móvil -->
-<div *ngIf="isHomePage" class="fixed top-[calc(env(safe-area-inset-top)+0.75rem)] left-0 right-0 z-50 pointer-events-none">
+<div *ngIf="isHomePage && vehicleSvc.vehicles().length" class="fixed top-[calc(env(safe-area-inset-top)+0.75rem)] left-0 right-0 z-50 pointer-events-none">
   <div class="max-w-screen-md mx-auto px-3 sm:px-4 flex justify-end">
     
     <!-- Contenedor flotante -->
