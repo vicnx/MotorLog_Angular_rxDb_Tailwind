@@ -6,11 +6,12 @@
 			"no_vehicles": "No hay vehículos registrados para este usuario.",
 			"view_details": "Ver detalles",
 			"search_placeholder": "Buscar mantenimientos...",
-			"clear_search": "Cerrar o limpiar búsqueda",
 			"no_search_results": "No hay resultados para \"{{query}}\"",
 			"no_search_results_desc": "Comprueba la ortografía o prueba con una nueva búsqueda.",
 			"clear_search": "Limpiar búsqueda",
 			"filters": {
+				"invalid_range": "La fecha de inicio debe ser anterior o igual a la fecha final.",
+				"no_results": "No hay mantenimientos en estas fechas.",
 				"title": "Filtros",
 				"date_range": "Rango de fechas",
 				"apply_filters": "Aplicar Filtros",
@@ -20,6 +21,7 @@
 			}
 		},
 		"add-vehicle": {
+			"extra_details": "Detalles opcionales",
 			"duplicate_title": "Ya existe un vehículo igual",
 			"duplicate_message": "Coinciden el nombre, la marca y el modelo. Puedes abrir el vehículo existente o guardar otro por separado.",
 			"create_another": "Guardar otro",
@@ -47,8 +49,7 @@
 			"validations": {
 				"vehicle_name_required": "El nombre del vehículo es obligatorio",
 				"brand_required": "La marca es obligatoria",
-				"model_required": "El modelo es obligatorio",
-				"icono_required": "Debes seleccionar un icono para el vehículo"
+				"model_required": "El modelo es obligatorio"
 			}
 		},
 		"vehicle-details": {
@@ -275,9 +276,8 @@
 		"continue": "Continuar",
 		"welcome-back": "Bienvenido de nuevo, {{userName}}",
 		"warning": {
-			"title": "Aviso",
-			"message_1": "Esta aplicación está en fase beta, por lo que es posible que existan errores o funciones incompletas.",
-			"message_2": "Los datos se guardan localmente, desde la sección de ajustes puedes hacer una copia de seguridad."
+			"message_1": "MotorLog está en fase beta.",
+			"message_2": "Tus datos se guardan en este navegador. Puedes hacer una copia en Ajustes."
 		}
 	},
 	"errors": {
@@ -323,7 +323,7 @@
 	"backup": {
 		"dialog": {
 			"title": "Copia de seguridad",
-			"message": "¿Quieres realizar una copia de seguridad de tus datos?",
+			"message": "Ya has guardado tu primer vehículo. ¿Quieres hacer una copia en Google Drive?",
 			"warning": "Recuerda que tus datos solo están guardados en tu navegador.",
 			"go_to_settings": "Ir a Ajustes para hacer copia",
 			"not_now": "Ahora no",
