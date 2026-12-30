@@ -1,7 +1,7 @@
 <h1 align="center">Welcome to MotorLog 🚗👋</h1>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.8.2-blue.svg?cacheSeconds=2592000" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.9.0-blue.svg?cacheSeconds=2592000" />
   <img alt="Angular" src="https://img.shields.io/badge/-Angular_17-DD0031?style=flat&logo=angular" />
   <img alt="RxDB" src="https://img.shields.io/badge/-RxDB-333333?style=flat&logo=rxdb" />
   <img alt="TailwindCSS" src="https://img.shields.io/badge/-TailwindCSS-38B2AC?style=flat&logo=tailwind-css" />
@@ -18,6 +18,7 @@
 ## Key Features 🚀
 
 - **Local-First Privacy**: Powered by **RxDB (IndexedDB)**. Your data stays safely on your device.
+- **Quick setup**: Add your first vehicle from Home with a name, brand and model. You can fill in the optional details later.
 - **Google Drive backups**: Save, review and restore up to 10 backups from Settings. Connect again when Google access expires.
 - **App updates**: Check for updates in Settings and reload when ready. The installed app caches its core resources for offline use.
 - **Dynamic Brand Logos**: Real-time high-resolution vehicle brand logo integration via **Logo.dev API**.
