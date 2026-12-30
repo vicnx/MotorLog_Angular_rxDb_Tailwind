@@ -3,7 +3,7 @@
   <!-- ========================================== -->
   <!-- VISTA 1: AJUSTES PRINCIPAL                  -->
   <!-- ========================================== -->
-  <div *ngIf="currentView === 'main'" class="space-y-6 animate-fadeIn">
+  <div *ngIf="currentView() === 'main'" class="space-y-6 animate-fadeIn">
     
     <!-- 1. Tarjeta de Perfil Rápido -->
     <app-action-row
@@ -110,7 +110,7 @@
   <!-- VISTA 2: SUB-PANTALLA DE GESTIÓN DE DATOS   -->
   <!-- ========================================== -->
   <app-data-management
-    *ngIf="currentView === 'data'"
+    *ngIf="currentView() === 'data'"
     (back)="backToMainSettings()"
   ></app-data-management>
 
@@ -118,7 +118,7 @@
   <!-- VISTA 3: SUB-PANTALLA DE MODO DESARROLLADOR -->
   <!-- ========================================== -->
   <app-dev-mode-menu
-    *ngIf="currentView === 'dev'"
+    *ngIf="currentView() === 'dev'"
     (back)="backToMainSettings()"
   ></app-dev-mode-menu>
 

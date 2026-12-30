@@ -1,10 +1,10 @@
 import { AppUpdateComponent } from '@shared/components/app-update/app-update.component';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, computed, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
-import { ActivatedRoute, Params } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActionRowComponent } from '@shared/components/action-row/action-row.component';
 import { LangDropdownComponent } from '@shared/components/lang-dropdown/lang-dropdown.component';
 import { DataManagementComponent } from './components/data-management/data-management.component';
@@ -30,39 +30,36 @@ export type SettingsView = 'main' | 'data' | 'dev';
 	]
 })
 export class SettingsComponent extends BaseComponent implements OnInit {
-	currentView: SettingsView = 'main';
 	showDevDialog: boolean = false;
 	versionTapCount: number = 0;
 
 	public devModeSvc = inject(DevModeService);
-	private route = inject(ActivatedRoute);
+	private readonly params = toSignal(this.routeSvc.queryParamMap, { requireSync: true });
+	readonly currentView = computed<SettingsView>(() => {
+		const view = this.params().get('view');
+		if (view === 'data') return 'data';
+		if (view === 'dev' && this.devModeSvc.isDevModeActive()) return 'dev';
+		return 'main';
+	});
 
 	ngOnInit(): void {
 		this.userSvc.page.set('pages.settings.settings');
-
-		this.route.queryParams.subscribe((params: Params) => {
-			if (params['view'] === 'data') {
-				this.currentView = 'data';
-			} else if (params['view'] === 'dev' && this.devModeSvc.isDevModeActive()) {
-				this.currentView = 'dev';
-			}
-		});
 	}
 
 	public goToDataManagement(): void {
-		this.currentView = 'data';
+		this.routerSvc.navigate([this.const.routes.settings], { queryParams: { view: 'data' } });
 	}
 
 	public goToDevMode(): void {
 		if (this.devModeSvc.isDevModeActive()) {
-			this.currentView = 'dev';
+			this.onDevModeActivated();
 		} else {
 			this.showDevDialog = true;
 		}
 	}
 
 	public onDevModeActivated(): void {
-		this.currentView = 'dev';
+		this.routerSvc.navigate([this.const.routes.settings], { queryParams: { view: 'dev' } });
 	}
 
 	public onVersionTap(): void {
@@ -74,7 +71,7 @@ export class SettingsComponent extends BaseComponent implements OnInit {
 	}
 
 	public backToMainSettings(): void {
-		this.currentView = 'main';
+		this.routerSvc.navigate([this.const.routes.settings]);
 	}
 
 	public goToProfile(): void {
