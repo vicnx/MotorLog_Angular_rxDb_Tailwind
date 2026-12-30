@@ -18,7 +18,6 @@ export class UserService {
 	isUserLogged = signal<boolean>(false);
 	userExistOnBd: Signal<boolean> = computed(() => !!(this.user() && this.user().id && this.user().name));
 	routerSvc = inject(Router);
-	displayWelcomeDialogInfo = signal<boolean>(false);
 
 	getUser(): void {
 		const query = this.dbSvc.db.user.findOne('1');

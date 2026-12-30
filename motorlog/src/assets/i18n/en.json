@@ -276,9 +276,8 @@
 		"continue": "Continue",
 		"welcome-back": "Welcome back {{userName}}",
 		"warning": {
-			"title": "Notice",
-			"message_1": "This application is in the beta phase, so it is possible that there are incomplete errors or functions.",
-			"message_2": "The data is saved locally, from the settings section you can make a backup."
+			"message_1": "MotorLog is in beta.",
+			"message_2": "Your data stays in this browser. You can make a backup in Settings."
 		}
 	},
 	"errors": {
@@ -324,7 +323,7 @@
 	"backup": {
 		"dialog": {
 			"title": "Backup",
-			"message": "Do you want to make a backup of your data?",
+			"message": "Your first vehicle is saved. Would you like to back it up to Google Drive?",
 			"warning": "Remember that your data is only saved in your browser.",
 			"go_to_settings": "Go to Settings to backup",
 			"not_now": "Not now",

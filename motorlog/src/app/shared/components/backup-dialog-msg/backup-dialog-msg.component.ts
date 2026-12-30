@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
@@ -15,21 +15,10 @@ import { DataExportImportService } from '@shared/services/dataExportImport.servi
 })
 export class BackupDialogMsgComponent {
 	private router = inject(Router);
-	dataSvc = inject(DataExportImportService);
-	displayDialog: boolean = false;
-
-	constructor() {
-		effect(() => {
-			if (this.dataSvc.shouldShowBackupDialog()) {
-				this.displayDialog = true;
-			} else {
-				this.displayDialog = false;
-			}
-		});
-	}
+	readonly visible = inject(DataExportImportService).shouldShowBackupDialog;
 
 	public hideDialog(): void {
-		this.dataSvc.shouldShowBackupDialog.set(false);
+		this.visible.set(false);
 	}
 
 	/**
@@ -37,6 +26,6 @@ export class BackupDialogMsgComponent {
 	 */
 	public goToSettings(): void {
 		this.hideDialog();
-		this.router.navigate([CONSTANTS.routes.settings], { queryParams: { view: "data" } });
+		this.router.navigate([CONSTANTS.routes.settings], { queryParams: { view: 'data' } });
 	}
 }

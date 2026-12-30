@@ -4,7 +4,6 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
-import { WelcomeDialogInfoComponent } from '@shared/components/welcome-dialog-info/welcome-dialog-info.component';
 import { GDriveCardComponent } from '@shared/components/gdrive-card/gdrive-card.component';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -23,7 +22,6 @@ import { DevModeDialogComponent } from '@shared/components/dev-mode-dialog/dev-m
 		InputTextModule,
 		ButtonModule,
 		ToastModule,
-		WelcomeDialogInfoComponent,
 		DevModeDialogComponent
 	],
 	templateUrl: './welcome.component.html',
@@ -69,7 +67,6 @@ export class WelcomeComponent extends BaseComponent implements OnInit {
 		if (this.userSvc.userExistOnBd() && !this.userSvc.isUserLogged()) {
 			this.userSvc.setLogginUser(true);
 			this.spinnerSvc.hide();
-			this.userSvc.displayWelcomeDialogInfo.set(true);
 			return;
 		}
 		this.spinnerSvc.show();
@@ -92,7 +89,6 @@ export class WelcomeComponent extends BaseComponent implements OnInit {
 	private registerUser(): void {
 		if (!this.userSvc.userExistOnBd()) {
 			this.userSvc.setUser(this.loginForm.get('userName')?.value);
-			this.userSvc.displayWelcomeDialogInfo.set(true);
 			this.spinnerSvc.hide();
 		}
 	}

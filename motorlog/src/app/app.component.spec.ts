@@ -15,7 +15,6 @@ describe('AppComponent', () => {
 	const user = {
 		checkUserExistsDb: jasmine.createSpy('checkUserExistsDb'),
 		isUserLogged: signal(false),
-		displayWelcomeDialogInfo: signal(false),
 		user: signal({})
 	};
 	const vehicles = { getSavedVehicles: jasmine.createSpy('getSavedVehicles') };

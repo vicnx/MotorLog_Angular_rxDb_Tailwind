@@ -1,9 +1,9 @@
 <p-dialog
     header="{{ 'backup.dialog.title' | translate }}"
-    [(visible)]="displayDialog"
+    [visible]="visible()"
+    (visibleChange)="visible.set($event)"
     [modal]="true"
     [closable]="false"
-    [responsive]="true"
     [style]="{ width: '380px', maxWidth: 'calc(100vw - 2.5rem)' }"
 >
     <div class="text-center p-3">

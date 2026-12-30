@@ -276,9 +276,8 @@
 		"continue": "Continuar",
 		"welcome-back": "Bienvenido de nuevo, {{userName}}",
 		"warning": {
-			"title": "Aviso",
-			"message_1": "Esta aplicación está en fase beta, por lo que es posible que existan errores o funciones incompletas.",
-			"message_2": "Los datos se guardan localmente, desde la sección de ajustes puedes hacer una copia de seguridad."
+			"message_1": "MotorLog está en fase beta.",
+			"message_2": "Tus datos se guardan en este navegador. Puedes hacer una copia en Ajustes."
 		}
 	},
 	"errors": {
@@ -324,7 +323,7 @@
 	"backup": {
 		"dialog": {
 			"title": "Copia de seguridad",
-			"message": "¿Quieres realizar una copia de seguridad de tus datos?",
+			"message": "Ya has guardado tu primer vehículo. ¿Quieres hacer una copia en Google Drive?",
 			"warning": "Recuerda que tus datos solo están guardados en tu navegador.",
 			"go_to_settings": "Ir a Ajustes para hacer copia",
 			"not_now": "Ahora no",

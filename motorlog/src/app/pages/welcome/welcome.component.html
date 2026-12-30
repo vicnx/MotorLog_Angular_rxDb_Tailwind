@@ -69,7 +69,11 @@
 
 		<!-- Recuperación desde Drive -->
 		@if (!userSvc.userExistOnBd()) {
-			<div class="w-full mt-8 pt-6 border-t border-gray-100 dark:border-gray-700/60 flex flex-col items-center">
+			<p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+				{{ 'welcome.warning.message_1' | translate }}
+				{{ 'welcome.warning.message_2' | translate }}
+			</p>
+			<div class="w-full mt-6 pt-6 border-t border-gray-100 dark:border-gray-700/60 flex flex-col items-center">
 				<p class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3">
 					{{ 'welcome.importText' | translate }}
 				</p>
@@ -100,7 +104,6 @@
 	</div>
 
 	<!-- Diálogos y Elementos Adicionales -->
-	<app-welcome-dialog-info></app-welcome-dialog-info>
 	<app-dev-mode-dialog [(visible)]="showDevDialog" (success)="onDevModeActivated()"></app-dev-mode-dialog>
 	<p-toast key="toast" position="top-center"></p-toast>
 </form>

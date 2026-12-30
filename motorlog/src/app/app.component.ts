@@ -11,8 +11,6 @@ import { DevBadgeComponent } from '@shared/components/dev-badge/dev-badge.compon
 import { NavbarComponent } from '@shared/components/navbar/navbar.component';
 import { ScrollTopComponent } from '@shared/components/scroll-top/scroll-top.component';
 import { ThemeToggleComponent } from '@shared/components/theme-toggle/theme-toggle.component';
-import { WelcomeDialogInfoComponent } from '@shared/components/welcome-dialog-info/welcome-dialog-info.component';
-import { DataExportImportService } from '@shared/services/dataExportImport.service';
 import { DBService } from '@shared/services/db.service';
 import { ThemeService } from '@shared/services/theme.service';
 import { UserService } from '@shared/services/user.service';
@@ -38,7 +36,6 @@ import { VehiclesApiService } from './api/vehicles_api.service';
 		ThemeToggleComponent,
 		ToastModule,
 		ConfirmDialogModule,
-		WelcomeDialogInfoComponent,
 		ScrollTopComponent,
 		BackupDialogMsgComponent,
 		BottomNavComponent,
@@ -50,7 +47,6 @@ import { VehiclesApiService } from './api/vehicles_api.service';
 		DBService,
 		VehiclesService,
 		VehiclesApiService,
-		DataExportImportService,
 		DevModeService
 	]
 })

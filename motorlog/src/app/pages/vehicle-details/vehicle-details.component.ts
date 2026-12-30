@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
+import { DataExportImportService } from '@shared/services/dataExportImport.service';
 import { LanguageService } from '@shared/services/language.service';
 import { BaseComponent } from '@shared/base.component';
 import { ImageSelectorComponent } from '@shared/components/image-selector/image-selector.component';
@@ -39,6 +40,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 	templateUrl: './vehicle-details.component.html'
 })
 export class VehicleDetailsComponent extends BaseComponent implements OnInit {
+	private readonly data = inject(DataExportImportService);
 	readonly locale = inject(LanguageService).locale;
 	optionsBrands: any[] = [];
 	optionsIcons: any[] = [];
@@ -122,7 +124,9 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 				this.confirmDuplicate(existingId, data);
 				return;
 			}
+			const firstVehicle = this.vehicleSvc.vehicles().length === 0;
 			await this.vehicleSvc.addVehicle(data);
+			if (firstVehicle) this.data.shouldShowBackupDialog.set(true);
 			this.operationOK();
 		} catch {
 			this.showErrorMsg(this.translateSvc.instant('pages.add-vehicle.save_error'));
