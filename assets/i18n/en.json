@@ -20,6 +20,11 @@
 			}
 		},
 		"add-vehicle": {
+			"duplicate_title": "Matching vehicle found",
+			"duplicate_message": "The name, brand and model match. Open the existing vehicle or save a separate one.",
+			"create_another": "Save another",
+			"open_existing": "View existing",
+			"save_error": "Could not save the vehicle. Please try again.",
 			"title": "Add vehicle",
 			"title_edit": "Edit vehicle",
 			"title_consult": "Vehicle details",
@@ -135,8 +140,12 @@
 				"confirm_header": "Confirm Deletion"
 			},
 			"fixMant": {
-				"confirm_msg": "The maintenance data and repair possible errors will be checked.",
-				"confirm_header": "Repair maintenance data"
+				"confirm_msg": "The maintenance IDs of the active vehicle will be checked.",
+				"confirm_header": "Repair maintenance data",
+				"repaired": "Repaired IDs · {{count}}",
+				"unchanged": "No duplicate IDs found.",
+				"no_vehicle": "Select a vehicle before repairing its records.",
+				"failed": "Could not repair the maintenance records."
 			},
 			"privacy": "Privacy Policy",
 			"terms": "Terms of Service"

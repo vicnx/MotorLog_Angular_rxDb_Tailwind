@@ -20,6 +20,11 @@
 			}
 		},
 		"add-vehicle": {
+			"duplicate_title": "Ya existe un vehículo igual",
+			"duplicate_message": "Coinciden el nombre, la marca y el modelo. Puedes abrir el vehículo existente o guardar otro por separado.",
+			"create_another": "Guardar otro",
+			"open_existing": "Ver existente",
+			"save_error": "No se pudo guardar el vehículo. Vuelve a intentarlo.",
 			"title": "Añadir vehículo",
 			"title_edit": "Editar vehículo",
 			"title_consult": "Detalles del vehículo",
@@ -135,8 +140,12 @@
 				"confirm_header": "Borrar datos"
 			},
 			"fixMant": {
-				"confirm_msg": "Se van a comprobar los datos de mantenimiento y reparar posibles errores.",
-				"confirm_header": "Reparar datos de mantenimientos"
+				"confirm_msg": "Se revisarán los identificadores de los mantenimientos del vehículo activo.",
+				"confirm_header": "Reparar datos de mantenimientos",
+				"repaired": "Identificadores reparados · {{count}}",
+				"unchanged": "No se encontraron identificadores duplicados.",
+				"no_vehicle": "Selecciona un vehículo antes de reparar sus mantenimientos.",
+				"failed": "No se pudieron reparar los mantenimientos."
 			},
 			"privacy": "Política de privacidad",
 			"terms": "Condiciones del servicio"
