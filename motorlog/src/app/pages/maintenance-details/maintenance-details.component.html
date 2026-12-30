@@ -98,6 +98,7 @@
 					{{ 'pages.mant-details.add-mant.odometer' | translate }}
 				</label>
 				<p-inputNumber
+					[locale]="locale()"
 					id="odometer"
 					formControlName="odometer"
 					mode="decimal"
@@ -196,11 +197,12 @@
 					{{ 'pages.mant-details.add-mant.amount' | translate }}
 				</label>
 				<p-inputNumber
+					[locale]="locale()"
 					id="amount"
 					formControlName="amount"
 					mode="currency"
 					currency="EUR"
-					locale="es-ES"
+
 					[min]="0"
 					[max]="1000000"
 					[disabled]="isConsulta"

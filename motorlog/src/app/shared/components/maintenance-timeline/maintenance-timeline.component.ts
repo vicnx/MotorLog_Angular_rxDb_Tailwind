@@ -1,11 +1,12 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { Component, effect, inject, Signal } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
 import { Maintenance, ServiceTypeItem } from '@shared/models/maintenance.model';
 import { VehicleModel } from '@shared/models/vehicle.model';
+import { LanguageService } from '@shared/services/language.service';
 import { VehiclesService } from '@shared/services/vehicles.service';
 import { FilterDates } from '../maintenance-filters/maintenance-filters.component';
 
@@ -47,6 +48,7 @@ export interface GroupedMaintenanceItem {
 	]
 })
 export class MaintenanceTimelineComponent extends BaseComponent {
+	readonly locale = inject(LanguageService).locale;
 	vehicleSelected: Signal<VehicleModel> = inject(VehiclesService).vehicleSelected;
 	groupedMaintenances: GroupedMaintenanceItem[] = [];
 	selectedMaintenanceId: number | string | null = null;
@@ -117,7 +119,7 @@ export class MaintenanceTimelineComponent extends BaseComponent {
 		const grouped = maintenances.reduce(
 			(acc: Record<string, (Maintenance & { title: string; color?: string })[]>, maintenance: Maintenance) => {
 				const date = new Date(maintenance.date);
-				const monthYear = date.toLocaleString('default', { month: 'short', year: 'numeric' });
+				const monthYear = formatDate(date, 'MMM yyyy', this.locale());
 				const serviceTypes: ServiceTypeItem[] = (maintenance.serviceType as ServiceTypeItem[]) || [];
 				const defaultText = this.translateSvc.instant('pages.mant-details.add-mant.service-type.default');
 				const firstServiceLabel = serviceTypes[0]?.label

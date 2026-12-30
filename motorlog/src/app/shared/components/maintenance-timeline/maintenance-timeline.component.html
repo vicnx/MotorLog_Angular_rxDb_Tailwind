@@ -41,7 +41,7 @@
 								<div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mt-1">
 									<span class="flex items-center gap-1 font-medium">
 										<i class="fas fa-tachometer-alt text-primary-500"></i>
-										{{ maintenance.odometer | number : '1.0-0' }} km
+										{{ maintenance.odometer | number : '1.0-0' : locale() }} km
 									</span>
 									<span *ngIf="maintenance.location" class="flex items-center gap-1">
 										<i class="fas fa-map-pin text-gray-400"></i>
@@ -52,10 +52,10 @@
 
 							<div class="flex flex-col items-end flex-shrink-0">
 								<span class="text-xs text-gray-400 font-medium">
-									{{ maintenance.date | date : 'd MMM' }}
+									{{ maintenance.date | date : 'd MMM' : undefined : locale() }}
 								</span>
 								<span class="font-bold text-base text-primary-600 dark:text-primary-400 mt-0.5">
-									{{ maintenance.amount | currency : 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}
+									{{ maintenance.amount | currency : 'EUR' : 'symbol' : '1.2-2' : locale() }}
 								</span>
 							</div>
 						</div>

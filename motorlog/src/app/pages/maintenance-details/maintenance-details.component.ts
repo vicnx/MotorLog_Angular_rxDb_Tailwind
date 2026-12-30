@@ -3,6 +3,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
+import { LanguageService } from '@shared/services/language.service';
 import { BaseComponent } from '@shared/base.component';
 import { ImageSelectorComponent } from '@shared/components/image-selector/image-selector.component';
 import { VehicleSelectorComponent } from '@shared/components/vehicle-selector/vehicle-selector.component';
@@ -53,6 +54,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 	templateUrl: './maintenance-details.component.html'
 })
 export class MaintenanceDetailsComponent extends BaseComponent implements OnInit {
+	readonly locale = inject(LanguageService).locale;
 	isEdit: boolean = false;
 	isConsulta: boolean = false;
 	formBuilder = inject(FormBuilder);

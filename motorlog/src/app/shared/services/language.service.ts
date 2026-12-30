@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
@@ -14,6 +14,7 @@ export class LanguageService {
 	private readonly document = inject(DOCUMENT);
 	private readonly selected = signal<Language>('es');
 	readonly current = this.selected.asReadonly();
+	readonly locale = computed(() => this.current() === 'es' ? 'es-ES' : 'en-US');
 
 	constructor() {
 		this.translate.addLangs(['es', 'en']);

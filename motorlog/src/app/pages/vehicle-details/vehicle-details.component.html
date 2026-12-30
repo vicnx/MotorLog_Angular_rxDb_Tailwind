@@ -114,6 +114,7 @@
 						{{ 'pages.add-vehicle.year' | translate }}
 					</label>
 					<p-inputNumber
+						[locale]="locale()"
 						id="year"
 						formControlName="year"
 						[min]="0"
@@ -168,6 +169,7 @@
 						{{ 'pages.add-vehicle.cc' | translate }}
 					</label>
 					<p-inputNumber
+						[locale]="locale()"
 						id="cc"
 						formControlName="cc"
 						mode="decimal"
@@ -184,6 +186,7 @@
 						{{ 'pages.add-vehicle.cv' | translate }}
 					</label>
 					<p-inputNumber
+						[locale]="locale()"
 						id="cv"
 						formControlName="cv"
 						mode="decimal"

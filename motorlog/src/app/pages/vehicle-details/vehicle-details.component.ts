@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
+import { LanguageService } from '@shared/services/language.service';
 import { BaseComponent } from '@shared/base.component';
 import { ImageSelectorComponent } from '@shared/components/image-selector/image-selector.component';
 import { VehicleModel } from '@shared/models/vehicle.model';
@@ -38,6 +39,7 @@ import { PageHeaderComponent } from '@shared/components/page-header/page-header.
 	templateUrl: './vehicle-details.component.html'
 })
 export class VehicleDetailsComponent extends BaseComponent implements OnInit {
+	readonly locale = inject(LanguageService).locale;
 	optionsBrands: any[] = [];
 	optionsIcons: any[] = [];
 
