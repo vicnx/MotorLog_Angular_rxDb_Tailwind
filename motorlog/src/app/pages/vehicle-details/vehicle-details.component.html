@@ -239,7 +239,7 @@
 
 			<!-- 9. Botón de Enviar / Guardar -->
 			<div *ngIf="!isConsulta || isEditing" class="pt-4">
-				<button type="submit" class="btn-primary w-full flex items-center justify-center gap-2">
+				<button type="submit" [disabled]="saving()" class="btn-primary w-full flex items-center justify-center gap-2">
 					<span>{{ (isEditing ? 'pages.add-vehicle.save_edit' : 'pages.add-vehicle.save') | translate }}</span>
 					<i class="fas fa-check text-xs"></i>
 				</button>

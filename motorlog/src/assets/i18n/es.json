@@ -20,6 +20,11 @@
 			}
 		},
 		"add-vehicle": {
+			"duplicate_title": "Ya existe un vehículo igual",
+			"duplicate_message": "Coinciden el nombre, la marca y el modelo. Puedes abrir el vehículo existente o guardar otro por separado.",
+			"create_another": "Guardar otro",
+			"open_existing": "Ver existente",
+			"save_error": "No se pudo guardar el vehículo. Vuelve a intentarlo.",
 			"title": "Añadir vehículo",
 			"title_edit": "Editar vehículo",
 			"title_consult": "Detalles del vehículo",

@@ -20,6 +20,11 @@
 			}
 		},
 		"add-vehicle": {
+			"duplicate_title": "Matching vehicle found",
+			"duplicate_message": "The name, brand and model match. Open the existing vehicle or save a separate one.",
+			"create_another": "Save another",
+			"open_existing": "View existing",
+			"save_error": "Could not save the vehicle. Please try again.",
 			"title": "Add vehicle",
 			"title_edit": "Edit vehicle",
 			"title_consult": "Vehicle details",

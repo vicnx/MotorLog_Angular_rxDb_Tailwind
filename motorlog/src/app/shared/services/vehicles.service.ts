@@ -6,7 +6,6 @@ import { BrandService } from './brand.service';
 import { VehicleModel } from '@shared/models/vehicle.model';
 import { BrandModel } from '@shared/models/brand.model';
 import { Maintenance } from '@shared/models/maintenance.model';
-import * as crypto from 'crypto-js';
 import { v4 as uuidv4 } from 'uuid';
 
 @Injectable({ providedIn: 'root' })
@@ -96,27 +95,21 @@ export class VehiclesService {
 			});
 	}
 
-	/** Inserta un nuevo vehículo y lo selecciona inmediatamente como activo. */
-	public addVehicle(vehicleData: VehicleModel): Observable<VehicleModel> {
-		vehicleData.id = this.generateUniqueId(vehicleData.nombreVehiculo, vehicleData.marca, vehicleData.modelo);
-		return from(this.dbSvc.db.vehicles.insert(vehicleData as any)).pipe(
-			switchMap((doc: any) => {
-				const res = (doc.toJSON ? doc.toJSON() : doc) as VehicleModel;
-				this.setSelectedVehicle(res);
-				return of(res);
-			})
-		);
+	public async findMatchingVehicle(data: VehicleModel): Promise<string | undefined> {
+		const { nombreVehiculo, marca, modelo } = data;
+		const match = await this.dbSvc.db.vehicles.findOne({ selector: { nombreVehiculo, marca, modelo } }).exec();
+		return match?.id;
+	}
+
+	/** La identidad permanece estable aunque cambien el nombre, la marca o el modelo. */
+	public async addVehicle(data: VehicleModel): Promise<void> {
+		const doc = await this.dbSvc.db.vehicles.insert({ ...data, id: uuidv4() });
+		this.setSelectedVehicle(doc.toMutableJSON());
 	}
 
 	/** Actualiza los datos de un vehículo existente. */
 	public updateVehicle(id: string, vehicleData: VehicleModel): Observable<unknown> {
 		return this.mutateVehicle(id, () => vehicleData);
-	}
-
-	/** Genera un hash determinista de 10 caracteres a partir del nombre, marca y modelo. */
-	public generateUniqueId(nombreVehiculo: string, marca: string, modelo: string): string {
-		const data = `${nombreVehiculo}_${marca}_${modelo}`;
-		return crypto.SHA256(data).toString().substring(0, 10);
 	}
 
 	// ==========================================

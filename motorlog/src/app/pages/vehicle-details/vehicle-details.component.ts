@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
@@ -50,6 +50,7 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 	isConsulta: boolean = false;
 	isEditing: boolean = false;
 	vehicleData: VehicleModel;
+	readonly saving = signal(false);
 
 	ngOnInit(): void {
 		this.routeSvc.data.subscribe((data) => {
@@ -103,18 +104,42 @@ export class VehicleDetailsComponent extends BaseComponent implements OnInit {
 			if (this.vehicleData && this.vehicleData.id) {
 				this.editVehicle();
 			} else {
-				this.newVehicle();
+				this.newVehicle(this.vehicleForm.value);
 			}
 		} else {
 			this.markFieldsAsTouched(this.vehicleForm);
 		}
 	}
 
-	private newVehicle(): void {
-		this.vehicleSvc.addVehicle(this.vehicleForm.value).subscribe({
-			next: () => {
-				this.operationOK();
+	private async newVehicle(data: VehicleModel, allowDuplicate = false): Promise<void> {
+		if (this.saving()) return;
+		this.saving.set(true);
+		try {
+			const existingId = allowDuplicate ? undefined : await this.vehicleSvc.findMatchingVehicle(data);
+			if (existingId) {
+				this.confirmDuplicate(existingId, data);
+				return;
 			}
+			await this.vehicleSvc.addVehicle(data);
+			this.operationOK();
+		} catch {
+			this.showErrorMsg(this.translateSvc.instant('pages.add-vehicle.save_error'));
+		} finally {
+			this.saving.set(false);
+		}
+	}
+
+	private confirmDuplicate(id: string, data: VehicleModel): void {
+		this.confirmationSvc.confirm({
+			key: 'confirmDialog',
+			header: this.translateSvc.instant('pages.add-vehicle.duplicate_title'),
+			message: this.translateSvc.instant('pages.add-vehicle.duplicate_message'),
+			acceptLabel: this.translateSvc.instant('pages.add-vehicle.create_another'),
+			rejectLabel: this.translateSvc.instant('pages.add-vehicle.open_existing'),
+			acceptButtonStyleClass: 'btn-primary !py-2 !px-4 !text-xs',
+			rejectButtonStyleClass: 'btn-secondary !py-2 !px-4 !text-xs',
+			accept: () => this.newVehicle(data, true),
+			reject: () => this.routerSvc.navigate([this.const.routes.vehicleDetails, id])
 		});
 	}
 
