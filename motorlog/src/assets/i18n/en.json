@@ -6,11 +6,12 @@
 			"no_vehicles": "There are no registered vehicles for this user.",
 			"view_details": "View details",
 			"search_placeholder": "Search maintenances...",
-			"clear_search": "Close or clear search",
 			"no_search_results": "No results for \"{{query}}\"",
 			"no_search_results_desc": "Check spelling or try a new search.",
 			"clear_search": "Clear search",
 			"filters": {
+				"invalid_range": "The start date must be on or before the end date.",
+				"no_results": "No maintenance records in this date range.",
 				"title": "Filters",
 				"date_range": "Date range",
 				"apply_filters": "Apply filters",

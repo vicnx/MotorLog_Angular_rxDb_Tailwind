@@ -2,7 +2,8 @@
 	<!-- Botón Habilitar Filtros (con altura exacta de 42px alineada con el selector) -->
 	<button 
 		type="button"
-		(click)="toggleFilters()" 
+		(click)="toggleFilters()"
+		[attr.aria-expanded]="filtersVisible"
 		class="btn-secondary flex items-center gap-2 h-[42px] !py-0 !px-3.5 text-xs relative flex-shrink-0"
 		[ngClass]="{ '!border-primary-500/60 !bg-primary-50/50 dark:!bg-primary-950/30': hasActiveFilters || filtersVisible }"
 	>
@@ -55,6 +56,9 @@
 				</div>
 			</div>
 
+			@if (invalidRange) {
+				<p role="alert" class="input-error mb-3">{{ 'pages.home.filters.invalid_range' | translate }}</p>
+			}
 			<div class="flex items-center justify-end gap-2 border-t border-gray-100 dark:border-gray-700/60 pt-3">
 				<button 
 					type="button" 
@@ -68,7 +72,8 @@
 
 				<button 
 					type="button" 
-					(click)="applyFilters()" 
+					(click)="applyFilters()"
+					[disabled]="invalidRange"
 					class="btn-primary !py-2 !px-4 text-xs flex items-center gap-1.5"
 					[title]="'pages.home.filters.apply_filters' | translate"
 				>

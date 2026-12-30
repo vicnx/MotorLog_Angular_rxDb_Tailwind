@@ -122,9 +122,18 @@
 				<div class="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-400 flex items-center justify-center text-xl mb-3">
 					<i class="fas fa-clipboard-list"></i>
 				</div>
-				<p class="text-sm font-medium text-gray-600 dark:text-gray-300">
-					{{ 'pages.home.no_mant' | translate }}
-				</p>
+				@if (startDate || endDate) {
+					<p class="text-sm font-medium text-gray-600 dark:text-gray-300">
+						{{ 'pages.home.filters.no_results' | translate }}
+					</p>
+					<button type="button" class="btn-secondary mt-4" (click)="clearDates.emit()">
+						{{ 'pages.home.filters.reset_filters' | translate }}
+					</button>
+				} @else {
+					<p class="text-sm font-medium text-gray-600 dark:text-gray-300">
+						{{ 'pages.home.no_mant' | translate }}
+					</p>
+				}
 			</div>
 		</ng-template>
 	}

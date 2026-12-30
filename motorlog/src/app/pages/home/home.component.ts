@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, viewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { BaseComponent } from '@shared/base.component';
 import { MaintenanceFiltersComponent } from '@shared/components/maintenance-filters/maintenance-filters.component';
@@ -14,6 +14,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 	templateUrl: './home.component.html'
 })
 export class HomeComponent extends BaseComponent implements OnInit {
+	readonly filters = viewChild(MaintenanceFiltersComponent);
 
 	ngOnInit(): void {
 		this.userSvc.page.update((val) => (val = 'pages.home.title'));

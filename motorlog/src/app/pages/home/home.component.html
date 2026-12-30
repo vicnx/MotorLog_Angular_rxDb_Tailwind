@@ -7,5 +7,5 @@
 		<app-maintenance-filters (onFiltersApplied)="timeline.onFiltersChanged($event)"></app-maintenance-filters>
 	</div>
 
-	<app-maintenance-timeline #timeline></app-maintenance-timeline>
+	<app-maintenance-timeline #timeline (clearDates)="filters()?.resetFilters()"></app-maintenance-timeline>
 </div>

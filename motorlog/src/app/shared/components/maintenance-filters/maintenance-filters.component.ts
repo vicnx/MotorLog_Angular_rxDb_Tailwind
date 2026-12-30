@@ -45,18 +45,28 @@ export class MaintenanceFiltersComponent {
 
 	startDate: Date | null = null;
 	endDate: Date | null = null;
-	filtersVisible: boolean = false;
+	filtersVisible = false;
+	private applied: FilterDates = { startDate: null, endDate: null };
+
+	get invalidRange(): boolean {
+		return !!this.startDate && !!this.endDate && this.startDate > this.endDate;
+	}
 
 	public get hasActiveFilters(): boolean {
-		return !!(this.startDate || this.endDate);
+		return !!(this.applied.startDate || this.applied.endDate);
 	}
 
 	public toggleFilters(): void {
 		this.filtersVisible = !this.filtersVisible;
+		this.startDate = this.applied.startDate;
+		this.endDate = this.applied.endDate;
 	}
 
 	public applyFilters(): void {
-		this.onFiltersApplied.emit({ startDate: this.startDate, endDate: this.endDate });
+		if (this.invalidRange) return;
+		this.applied = { startDate: this.startDate, endDate: this.endDate };
+		this.filtersVisible = false;
+		this.onFiltersApplied.emit(this.applied);
 	}
 
 	public resetFilters(): void {

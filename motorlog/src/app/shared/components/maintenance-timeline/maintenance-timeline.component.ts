@@ -1,6 +1,6 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { CommonModule, formatDate } from '@angular/common';
-import { Component, effect, inject, Signal } from '@angular/core';
+import { Component, effect, inject, output, Signal } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { CONSTANTS } from '@shared/app-constants';
 import { BaseComponent } from '@shared/base.component';
@@ -48,6 +48,7 @@ export interface GroupedMaintenanceItem {
 	]
 })
 export class MaintenanceTimelineComponent extends BaseComponent {
+	readonly clearDates = output<void>();
 	readonly locale = inject(LanguageService).locale;
 	vehicleSelected: Signal<VehicleModel> = inject(VehiclesService).vehicleSelected;
 	groupedMaintenances: GroupedMaintenanceItem[] = [];
@@ -71,6 +72,7 @@ export class MaintenanceTimelineComponent extends BaseComponent {
 		const start = this.startDate ? new Date(this.startDate) : new Date('0001-01-01');
 		const end = this.endDate ? new Date(this.endDate) : new Date('9999-12-31');
 
+		start.setHours(0, 0, 0, 0);
 		end.setHours(23, 59, 59, 999);
 
 		return maintenances.filter((maintenance) => {
