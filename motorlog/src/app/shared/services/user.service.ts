@@ -4,8 +4,6 @@ import { UserModel } from '@shared/models/user.model';
 import { CONSTANTS } from './../app-constants';
 import { DBService } from './db.service';
 import { UtilsService } from './utils.service';
-import { ConfirmationService } from 'primeng/api';
-import { TranslateService } from '@ngx-translate/core';
 import { from, Observable, throwError } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CustomService } from '@shared/models/custom-service.model';
@@ -20,8 +18,6 @@ export class UserService {
 	isUserLogged = signal<boolean>(false);
 	userExistOnBd: Signal<boolean> = computed(() => !!(this.user() && this.user().id && this.user().name));
 	routerSvc = inject(Router);
-	confirmationService = inject(ConfirmationService);
-	translateSvc = inject(TranslateService);
 	displayWelcomeDialogInfo = signal<boolean>(false);
 
 	getUser(): void {
@@ -77,23 +73,6 @@ export class UserService {
 	private checkSessionLogged(): void {
 		const aux = sessionStorage.getItem('isUserLogged') === 'true';
 		this.isUserLogged.set(aux);
-	}
-
-	public logoutUser(): void {
-		this.confirmationService.confirm({
-			message: this.translateSvc.instant('confirm.default_msg'),
-			header: this.translateSvc.instant('confirm.default_header'),
-			icon: 'fas fa-sign-out-alt text-amber-500 text-xl',
-			acceptButtonStyleClass: 'btn-primary !py-2 !px-4 !text-xs',
-			rejectButtonStyleClass: 'btn-secondary !py-2 !px-4 !text-xs',
-			acceptLabel: this.translateSvc.instant('confirm.default_yes'),
-			rejectLabel: this.translateSvc.instant('confirm.default_no'),
-			key: 'confirmDialog',
-			accept: () => {
-				this.setLogginUser(false);
-			},
-			reject: () => {}
-		});
 	}
 
 	public updateUser(id: string, updatedData: Partial<UserModel>): Observable<void> {

@@ -6,7 +6,6 @@ import { BaseComponent } from '@shared/base.component';
 import { AvatarDialogComponent } from '@shared/components/avatar-dialog/avatar-dialog.component';
 import { ChangeNameDialogComponent } from '@shared/components/change-name-dialog/change-name-dialog.component';
 import { ButtonModule } from 'primeng/button';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 @Component({
 	selector: 'app-profile',
@@ -15,7 +14,6 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
 		CommonModule,
 		TranslateModule,
 		ButtonModule,
-		ConfirmDialogModule,
 		AvatarDialogComponent,
 		ChangeNameDialogComponent
 	],
@@ -51,10 +49,7 @@ export class ProfileComponent extends BaseComponent implements OnInit {
 			acceptLabel: this.translateSvc.instant('confirm.default_yes'),
 			rejectLabel: this.translateSvc.instant('confirm.default_no'),
 			key: 'confirmDialog',
-			accept: () => {
-				this.userSvc.logoutUser();
-			},
-			reject: () => {}
+			accept: () => this.userSvc.setLogginUser(false)
 		});
 	}
 }
